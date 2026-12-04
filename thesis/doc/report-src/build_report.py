@@ -559,8 +559,12 @@ class Builder:
         return p
 
     def table(self, caption, widths, rows):
-        # long paths may wrap after "/" (marked here, a line break in the document) instead of being cut mid-word
-        rows = [[re.sub(r"\S{21,}", lambda m: m.group().replace("/", "/\u200b"), c) for c in r] for r in rows]
+        # Word breaks a path at its hyphens ("/exam-" | "papers"): non-breaking hyphens (U+2011) inside paths
+        rows = [[re.sub(r"\S*/\S*", lambda m: m.group().replace("-", "\u2011"), c) for c in r] for r in rows]
+        # long paths may wrap after "/" (marked here, a line break in the document) instead of being cut mid-word,
+        # never after the leading "/", which would end the line on a lone "/"
+        rows = [[re.sub(r"\S{21,}", lambda m: m.group()[0] + m.group()[1:].replace("/", "/\u200b"), c) for c in r]
+                 for r in rows]
         widths = table_widths(rows, widths)
         # a column is centred only when all its cells are short (numbers, codes), never half and half
         short = [all(len(r[j]) < 18 for r in rows[1:]) for j in range(len(rows[0]))]

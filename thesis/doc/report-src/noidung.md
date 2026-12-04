@@ -5,7 +5,7 @@ Nếu phát hiện có sự gian lận, tôi xin chịu hoàn toàn trách nhi�
 @sign Vĩnh Long, ngày … tháng … năm 2026|Sinh viên thực hiện|(Ký và ghi rõ họ tên)||Trần Hoàng Long
 
 #! LỜI CẢM ƠN
-Tôi xin chân thành cảm ơn ThS. Nhan Minh Phúc, giảng viên hướng dẫn, đã định hướng đề tài, góp ý cho tôi qua từng buổi báo cáo tiến độ và giúp tôi điều chỉnh phạm vi đồ án cho phù hợp với nhu cầu thực tế.
+Tôi xin chân thành cảm ơn ThS. Nhan Minh Phúc, giảng viên hướng dẫn, đã định hướng đề tài, góp ý cho tôi qua từng buổi báo cáo tiến độ và giúp tôi điều chỉnh phạm vi đồ án từ các kỳ thi B2–C2 sang A2 và B1.
 Tôi xin cảm ơn quý thầy cô Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ đã truyền đạt cho tôi những kiến thức nền tảng trong suốt quá trình học tập, nhờ đó tôi thực hiện được đồ án này.
 Tôi cũng xin cảm ơn Trung tâm Anh ngữ Victory đã đặt ra bài toán thực tế, cung cấp yêu cầu nghiệp vụ và góp ý cho từng phiên bản của hệ thống.
 Cuối cùng, tôi xin cảm ơn gia đình và bạn bè đã luôn động viên, hỗ trợ tôi trong thời gian thực hiện đồ án.
@@ -71,7 +71,7 @@ Mục đích chung của đồ án là xây dựng một website chạy trong ph
 Về phạm vi, đồ án tập trung vào hai kỳ thi A2 Key for Schools và B1 Preliminary for Schools với các phần thi làm trên máy là Reading, Writing và Listening. Phần Speaking thi trực tiếp nên không thuộc phạm vi. Hệ thống chạy trên một máy chủ trong mạng cục bộ của trung tâm, còn máy thí sinh chạy Windows. Nội dung đề thi do trung tâm cung cấp và chỉ được lưu trên máy chủ của trung tâm; hệ thống không kết nối với hệ thống của Cambridge. Các kỳ thi B2 First, C1 Advanced, C2 Proficiency và IELTS nằm ngoài phạm vi đồ án.
 So với đề cương chi tiết, phạm vi kỳ thi đã được điều chỉnh từ các cấp B2–C2 sang A2 và B1 theo nhu cầu của Trung tâm Anh ngữ Victory, đơn vị sử dụng hệ thống.
 ## Phương pháp nghiên cứu
-Đồ án kết hợp bốn phương pháp. Trước hết là nghiên cứu tài liệu, gồm tài liệu ngày thi và tài liệu tập huấn giám thị của Cambridge, cẩm nang giáo viên của hai kỳ thi, bộ hướng dẫn của ITC và tài liệu chính thức của từng công nghệ. Phương pháp thứ hai là phân tích và thiết kế bằng UML [@uml] với sơ đồ use case, sơ đồ thực thể – liên kết, sơ đồ trạng thái và sơ đồ tuần tự. Tiếp theo, hệ thống được phát triển lặp theo Scrum [@scrum]; mỗi sprint kéo dài một tuần và kết thúc bằng một phần chạy được cùng một báo cáo tiến độ. Cuối cùng, phương pháp thực nghiệm được dùng để đánh giá hệ thống qua kiểm thử tự động ở nhiều mức, kiểm thử tải và một buổi thi thử theo kịch bản 16 tình huống.
+Đồ án kết hợp bốn phương pháp. Trước hết là nghiên cứu tài liệu, gồm tài liệu ngày thi và tài liệu tập huấn giám thị của Cambridge, cẩm nang giáo viên của hai kỳ thi, bộ hướng dẫn của ITC và tài liệu chính thức của từng công nghệ. Phương pháp thứ hai là phân tích và thiết kế bằng UML [@uml] với sơ đồ use case, sơ đồ thực thể – liên kết, sơ đồ trạng thái và sơ đồ tuần tự. Tiếp theo, hệ thống được phát triển lặp theo Scrum [@scrum]; mỗi sprint kéo dài một tuần và kết thúc bằng một phần chạy được cùng một báo cáo tiến độ. Cuối cùng, phương pháp thực nghiệm được dùng để đánh giá hệ thống qua kiểm thử tự động ở nhiều mức, kiểm thử tải và một buổi thi thử theo kịch bản 16 tình huống, sau bổ sung thành 17.
 ## Bố cục báo cáo
 Ngoài phần Mở đầu, báo cáo gồm năm chương. Chương 1 giới thiệu bài toán, kỳ thi Cambridge trên máy và các yêu cầu đặt ra cho hệ thống; chương 2 trình bày cơ sở lý thuyết về thi trên máy tính và các công nghệ được sử dụng. Quá trình phân tích, thiết kế và hiện thực hệ thống nằm ở chương 3. Chương 4 trình bày kết quả đạt được, những khó khăn kỹ thuật cùng cách khắc phục, và đánh giá hệ thống so với mục tiêu, còn chương 5 nêu kết luận và hướng phát triển.
 
@@ -273,7 +273,7 @@ UML là ngôn ngữ mô hình hóa do Object Management Group chuẩn hóa, phi�
 Chương 2 đã trình bày các cơ sở lý thuyết làm nền cho thiết kế của hệ thống. Bộ hướng dẫn của ITC đặt ra yêu cầu về đồng hồ, độ trễ, xác thực và bảo mật cho bài thi trên máy. Kiến trúc REST, Clean Architecture và SignalR quyết định cách tổ chức máy chủ và kênh thời gian thực, trong khi EF Core và MySQL cung cấp cơ chế giao dịch và điều khiển tương tranh mà dữ liệu bài thi cần đến. Các khuyến nghị của OWASP và cơ chế khóa cấu hình của Safe Exam Browser định hướng phần bảo vệ hệ thống. Cuối cùng, kim tự tháp kiểm thử quyết định cách kiểm chứng, còn Scrum quyết định cách tổ chức công việc. Chương 3 vận dụng các nội dung này để phân tích, thiết kế và hiện thực hệ thống.
 
 # HIỆN THỰC HÓA NGHIÊN CỨU
-Chương này trình bày quá trình hiện thực hệ thống theo thứ tự các bước đã thực hiện, đặc tả yêu cầu, thiết kế kiến trúc, thiết kế cơ sở dữ liệu, thiết kế xử lý, thiết kế giao diện, bảo mật, cài đặt và phương pháp kiểm thử. Tài liệu thiết kế, gồm bản đặc tả yêu cầu và bản đặc tả thiết kế kèm đặc tả API, được viết trong sprint 2 và được cập nhật theo mã nguồn. Nội dung dưới đây mô tả hệ thống ở phiên bản ngày 07/11/2026. Các sơ đồ đều được vẽ tự động bằng chương trình đọc từ mã nguồn hoặc từ lược đồ cơ sở dữ liệu đang chạy, vì vậy chúng khớp với hệ thống thật.
+Chương này trình bày quá trình hiện thực hệ thống theo thứ tự các bước đã thực hiện, đặc tả yêu cầu, thiết kế kiến trúc, thiết kế cơ sở dữ liệu, thiết kế xử lý, thiết kế giao diện, bảo mật, cài đặt và phương pháp kiểm thử. Tài liệu thiết kế, gồm bản đặc tả yêu cầu và bản đặc tả thiết kế kèm đặc tả API, được viết trong sprint 2 và được cập nhật theo mã nguồn. Nội dung dưới đây mô tả hệ thống ở phiên bản ngày 25/11/2026. Các sơ đồ đều được vẽ tự động bằng chương trình đọc từ mã nguồn hoặc từ lược đồ cơ sở dữ liệu đang chạy, vì vậy chúng khớp với hệ thống thật.
 ## Các bước thực hiện
 Đồ án đi theo kế hoạch sprint ở Bảng 1.4, nhưng thực tế chạy nhanh hơn lịch. Các chức năng của hai kỳ thi hoàn thành trong khoảng bốn tuần, thời gian còn lại dành cho kiểm thử, rà soát và viết báo cáo. Bảng 3.1 tóm tắt các bước theo thời gian thực tế.
 |table| Các bước thực hiện và sản phẩm | 2.6,6.2,7.7
@@ -411,7 +411,7 @@ ExamPrep.Api|Ứng dụng ASP.NET Core: controller theo nhóm chức năng, hai 
 ExamPrep.Tests|Kiểm thử đơn vị cho Domain và kiểm thử tích hợp chạy API thật trên cơ sở dữ liệu MySQL tạo riêng cho mỗi lần chạy.
 |end|
 Chiều phụ thuộc luôn hướng vào lõi. Infrastructure và Api phụ thuộc Domain, còn Domain không phụ thuộc Entity Framework Core hay ASP.NET Core. Kết quả là các quy tắc tính giờ, chấm điểm và trộn đề được kiểm thử đơn vị mà không cần cơ sở dữ liệu.
-API được chia theo ba nhóm người dùng. Nhóm thứ nhất phục vụ thí sinh, nhóm thứ hai phục vụ các thao tác trong phòng thi và việc chấm bài, còn nhóm thứ ba phục vụ việc quản lý đề, kỳ thi, thí sinh và tài khoản. Danh sách các endpoint, gồm 82 phương thức xử lý, nằm ở Phụ lục 1. Dữ liệu trao đổi ở dạng JSON. Khi có lỗi, máy chủ trả về theo định dạng mô tả lỗi chuẩn (problem details) với một câu dành cho người dùng. Riêng mã 409 còn kèm một mã lý do, cho biết thí sinh đang bị tạm dừng, phần thi đã kết thúc hay máy chủ đang bận, để trình duyệt biết nên thử lại hay dừng.
+API được chia theo ba nhóm người dùng. Nhóm thứ nhất phục vụ thí sinh, nhóm thứ hai phục vụ các thao tác trong phòng thi và việc chấm bài, còn nhóm thứ ba phục vụ việc quản lý đề, kỳ thi, thí sinh và tài khoản. Danh sách các endpoint, gồm 85 phương thức xử lý, nằm ở Phụ lục 1. Dữ liệu trao đổi ở dạng JSON. Khi có lỗi, máy chủ trả về theo định dạng mô tả lỗi chuẩn (problem details) với một câu dành cho người dùng. Riêng mã 409 còn kèm một mã lý do, cho biết thí sinh đang bị tạm dừng, phần thi đã kết thúc hay máy chủ đang bận, để trình duyệt biết nên thử lại hay dừng.
 ### Kiến trúc phía giao diện
 Giao diện là một ứng dụng trang đơn React viết bằng TypeScript và đóng gói bằng Vite. Ứng dụng có hai phần, gồm màn hình thí sinh ở địa chỉ gốc và cổng nhân viên ở một đường dẫn riêng. Cổng nhân viên là một gói mã tách biệt, chỉ được tải khi người dùng mở cổng, nên máy thí sinh không phải tải mã của phần quản lý.
 Mã nguồn giao diện được tổ chức thành bốn nhóm. Lớn nhất là nhóm làm bài, gồm màn hình làm bài, phần phân trang, hàng đợi tự lưu, các kiểu câu hỏi, trình phát phần nghe, chức năng ghi chú, tô sáng và menu tùy chọn. Các màn hình đăng nhập theo đúng các bước trong tài liệu ngày thi thuộc nhóm thứ hai. Cổng nhân viên gồm các trang theo đường dẫn, lớp gọi API, bảng quyền theo vai trò (phản chiếu chính sách của máy chủ), cùng các trang của giám thị, giám khảo và quản lý đề. Nhóm cuối cùng là lớp gọi API chung và kết nối SignalR. HTML của đề được làm sạch hai lần: bằng HtmlSanitizer khi nhập vào máy chủ và bằng DOMPurify khi hiển thị.
@@ -518,7 +518,7 @@ Tên đăng nhập được sinh theo quy tắc của Cambridge, gồm năm ch�
 ### Lệnh của giám thị và cập nhật tức thì
 Hình 3.12 là sơ đồ tuần tự của use case UC03. Trang theo dõi giữ kết nối với hub của nhân viên, còn máy thí sinh giữ kết nối với hub của thí sinh. Khi giám thị bấm *Pause*, máy chủ xét từng thí sinh theo các quy tắc thao tác của giám thị, áp dụng lớp tính giờ, ghi nhật ký, rồi gửi thông điệp yêu cầu làm mới tới máy của những thí sinh bị ảnh hưởng. Máy thí sinh gửi nhịp kiểm tra kết nối ngay, nhận trạng thái tạm dừng và che màn hình. Song song với đó, trang theo dõi nhận thông điệp báo phần thi thay đổi và tải lại bảng. Giống cách Inspera báo, kết quả trả về cho giám thị ghi rõ thao tác đã áp dụng cho bao nhiêu người, bỏ qua những ai và vì sao.
 !fig ../../diagrams/seq-invigilator-pause.drawio.png | Sơ đồ tuần tự giám thị tạm dừng thí sinh | 16
-Mọi lệnh của giám thị đều được ghi vào bảng nhật ký thao tác. Trang *Invigilator log* của kỳ thi đọc lại bảng này theo thời gian, nên nhà trường có sẵn biên bản sự cố mà không phải ghi tay. Nếu kênh SignalR bị đứt, cả hai phía vẫn hoạt động nhờ thăm dò định kỳ: máy thí sinh vẫn gửi nhịp kiểm tra kết nối 5 giây một lần, còn trang theo dõi tự tải lại mỗi 3 giây. SignalR chỉ làm cập nhật đến sớm hơn; hệ thống không cần nó để chạy đúng.
+Mọi lệnh của giám thị đều được ghi vào bảng nhật ký thao tác. Trang *Invigilator log* của kỳ thi đọc lại bảng này theo thời gian, nên trung tâm có sẵn biên bản sự cố mà không phải ghi tay. Nếu kênh SignalR bị đứt, cả hai phía vẫn hoạt động nhờ thăm dò định kỳ: máy thí sinh vẫn gửi nhịp kiểm tra kết nối 5 giây một lần, còn trang theo dõi tự tải lại mỗi 3 giây. SignalR chỉ làm cập nhật đến sớm hơn; hệ thống không cần nó để chạy đúng.
 ### Tự lưu câu trả lời
 Hàng đợi tự lưu ở trình duyệt được thiết kế để không mất câu trả lời trong những tình huống đã gặp khi kiểm thử. Trước hết, các thay đổi được gom lại và gửi sau 800 mili giây không có thay đổi mới, nhưng không quá 3 giây kể từ thay đổi chưa gửi đầu tiên, nên thí sinh gõ liên tục vẫn được lưu đều đặn. Yêu cầu lưu dùng phương thức PUT và ghi đè câu trả lời của từng câu, vì vậy gửi lại nhiều lần không tạo dữ liệu trùng (tính lũy đẳng, mục 2.2.1).
 Câu trả lời chưa gửi còn được sao vào bộ nhớ cục bộ của trình duyệt, tách theo kỳ thi, thí sinh và phần thi. Khi trang được mở lại mà lượt làm bài còn chạy, trình duyệt gửi lại các câu trả lời này. Khi người dùng rời trang, trình duyệt gửi chúng bằng một yêu cầu được phép hoàn tất cả sau khi trang đã đóng.
@@ -768,7 +768,7 @@ Phòng máy của trung tâm nhỏ hơn nhiều so với 100 đến 200 máy, n�
 Phần này trình bày những khó khăn kỹ thuật chính đã gặp trong quá trình thực hiện, nguyên nhân của từng khó khăn và cách khắc phục. Phần lớn các khó khăn không lộ ra khi kiểm thử từng thành phần riêng lẻ. Chúng chỉ xuất hiện khi nhiều người dùng thao tác đồng thời, khi tải tăng cao hoặc khi các thao tác chen nhau.
 ### Kết nối thời gian thực bị cắt định kỳ
 Lần kiểm thử tải đầu tiên cho thấy trang giám thị nhận được rất ít cập nhật. Trong 5 phút, giám thị chỉ nhận 25 sự kiện thay vì khoảng 600. Nguyên nhân là máy chủ cắt mọi kết nối SignalR im lặng quá 12 giây, trong khi thư viện SignalR phía trình duyệt mặc định 15 giây mới gửi một thông điệp giữ kết nối. Khi phòng thi yên lặng, cả trang giám thị lẫn màn hình thí sinh bị cắt rồi nối lại liên tục.
-Cách khắc phục là đặt chu kỳ giữ kết nối của trình duyệt là 4 giây, đúng nguyên tắc chu kỳ này phải nhỏ hơn hoặc bằng một nửa thời gian chờ của máy chủ (mục 2.3.3). Một kiểm thử được bổ sung để giữ ràng buộc giữa hai giá trị, tránh việc một thay đổi cấu hình sau này vô tình phá vỡ nó. Sau khi sửa, cả ba lần chạy tải trong Bảng 4.5 đều không phải nối lại SignalR lần nào.
+Cách khắc phục là đặt chu kỳ giữ kết nối của trình duyệt là 4 giây, đúng nguyên tắc chu kỳ này phải nhỏ hơn hoặc bằng một nửa thời gian chờ của máy chủ (mục 2.3.3). Một kiểm thử được bổ sung để giữ ràng buộc giữa hai giá trị, tránh việc một thay đổi cấu hình sau này vô tình phá vỡ nó. Sau khi sửa, cả bốn lần chạy tải trong Bảng 4.5 đều không phải nối lại SignalR lần nào.
 ### Cạn kho kết nối cơ sở dữ liệu
 Khi tăng lên 200 thí sinh, máy chủ báo 1 485 lỗi hết kết nối tới cơ sở dữ liệu, với kho kết nối mặc định là 100 kết nối. Nguyên nhân nằm ở trình điều khiển MySQL của Oracle. Trình điều khiển này thực hiện các lệnh bất đồng bộ theo kiểu chặn luồng, nên mỗi lệnh giữ một luồng và một kết nối trong suốt thời gian chạy. Khi 200 thí sinh cùng gửi nhịp kiểm tra kết nối và lưu câu trả lời, số kết nối cần dùng cùng lúc vượt quá 100. Trình điều khiển thay thế là Pomelo lại chưa có bản cho EF Core 10 (Bảng 3.22), nên không thể giải quyết bằng cách đổi trình điều khiển.
 Vì vậy, cấu hình được điều chỉnh ở ba chỗ. Kho kết nối được tăng lên 250 kết nối, giới hạn của MySQL được nâng lên 300 kết nối, và số luồng tối thiểu của máy chủ được đặt là 200 để các lệnh bị chặn không phải chờ cấp thêm luồng. Sau điều chỉnh, lần chạy 200 thí sinh không còn lỗi máy chủ nào.
@@ -781,7 +781,7 @@ Thí sinh đăng nhập ở máy khác thì máy cũ vẫn mở bài, chỉ báo
 Thông báo đã đọc ở Reading & Writing bật lại khi sang Listening, vì trạng thái đã đọc lưu theo phần thi|Trung bình|Lưu theo thí sinh và kỳ thi
 Cột *Audio* của trang giám thị vẫn chạy sau khi thí sinh đã nộp|Thấp|Để trống khi đã nộp
 |end|
-Lỗi nghiêm trọng nhất là lỗi thứ nhất. Khi thí sinh đăng nhập ở máy khác, máy chủ đã từ chối máy cũ bằng mã 401, nhưng trình duyệt lại hiểu mã này là mất mạng nên vẫn để bài mở. Lỗi thứ hai cho thấy một chi tiết nhỏ trong cách làm tròn thời gian cũng có thể làm sai lý do nộp bài, vốn là một phần của hồ sơ thi. Một điểm được ghi nhận nhưng không sửa là khi thí sinh chuyển sang máy mới, thông báo đã đọc ở máy cũ hiện lại một lần, vì trạng thái đã đọc nằm trong trình duyệt.
+Lỗi nghiêm trọng nhất là lỗi thứ nhất. Khi thí sinh đăng nhập ở máy khác, máy chủ đã từ chối máy cũ bằng mã 401, nhưng trình duyệt lại hiểu mã này là mất mạng nên vẫn để bài mở. Lỗi thứ hai cho thấy một chi tiết nhỏ trong cách làm tròn thời gian cũng có thể làm sai lý do nộp bài, vốn là một phần của hồ sơ thi. Lúc đó còn một điểm được ghi nhận nhưng chưa sửa: khi thí sinh chuyển sang máy mới, thông báo đã đọc ở máy cũ hiện lại một lần, vì trạng thái đã đọc nằm trong trình duyệt. Ngày 25/11, mốc thông báo đã đọc được chuyển lên máy chủ và điểm này được khắc phục (mục 4.6.2).
 ### Các yêu cầu chen nhau
 Trong phòng thi, nhiều yêu cầu có thể tác động lên cùng một dữ liệu vào cùng một lúc. Hai tình huống điển hình được xử lý trong đợt sửa lỗi sau rà soát.
 Ở tình huống thứ nhất, thí sinh bấm đúp nút bắt đầu hoặc mở hai thẻ trình duyệt, nên hai yêu cầu bắt đầu cùng một phần thi đến máy chủ gần như đồng thời. Cả hai đều thấy chưa có lượt làm bài và cùng định tạo lượt mới. Cơ sở dữ liệu chỉ cho phép một lượt làm bài cho mỗi cặp thí sinh và phần thi, nên yêu cầu đến sau vấp ràng buộc duy nhất này; khi đó, máy chủ không báo lỗi mà đọc lại và trả về chính lượt làm bài yêu cầu kia vừa tạo. Để yêu cầu đến sau nhìn thấy dòng vừa ghi, giao dịch chạy ở mức cô lập READ COMMITTED chứ không giữ ảnh chụp dữ liệu cũ. Kết quả: một lượt làm bài, cùng một giờ kết thúc cho cả hai yêu cầu.
@@ -835,7 +835,7 @@ Về kiểm chứng, 1500 kiểm thử máy chủ, 206 kiểm thử giao diện,
 ## Hướng phát triển
 - Thử hệ thống trên phòng máy thật của trung tâm với tai nghe, Safe Exam Browser và mạng cục bộ, có học viên và giám thị tham gia, kèm khảo sát ý kiến người dùng.
 - Mở rộng sang IELTS (các kiểu câu nhiều đáp án, ghi nhãn bản đồ, Writing Task 1 và 2) trong đồ án tốt nghiệp hoặc báo cáo thực tập, sau đó là B2 First, C1 Advanced, C2 Proficiency.
-- Nhận các câu trả lời còn trong khoảng chờ tự lưu khi giám thị bấm *End now*, và kiểm tra thêm khóa trình duyệt của SEB cho từng phiên bản SEB được phép.
+- Kiểm tra thêm khóa trình duyệt (Browser Exam Key) của SEB cho từng phiên bản SEB được phép.
 - Gộp các lần ghi nhịp kiểm tra kết nối thành một lệnh mỗi 1 đến 2 giây nếu cần phục vụ phòng thi lớn hơn.
 - Bổ sung thống kê kết quả theo câu hỏi để trung tâm đánh giá độ khó của đề.
 
@@ -867,19 +867,24 @@ POST|/api/admin/papers/import, /convert, /blank|Nhập gói đề, nhập từ P
 POST|/api/admin/papers/{id}/publish|Xuất bản
 DELETE|/api/admin/papers/{id}|Yêu cầu xóa (202)
 PUT|/api/admin/papers/{id}, /parts/{n}, /parts/{n}/groups/{m}, /questions/{n}|Sửa đề nháp
-POST|/api/admin/papers/{id}/parts/{n}/audio, /images, /questions/{n}/options/{key}/image|Tải âm thanh, hình
+POST|/api/admin/papers/{id}/parts/{n}/audio|Tải âm thanh của một part
+POST|/api/admin/papers/{id}/images|Tải hình chèn vào phần chữ của đề
+POST|/api/admin/papers/{id}/questions/{n}/options/{key}/image|Tải hình của một lựa chọn
 PUT|/api/admin/papers/{id}/questions/{n}/answers|Quản trị viên sửa đáp án của đề đã xuất bản
 GET, POST|/api/admin/paper-mixes, /paper-mixes/{id}|Xem, tạo bộ đề trộn
 DELETE|/api/admin/paper-mixes/{id}|Yêu cầu xóa bộ đề trộn (202)
-GET|/api/admin/exam-types, /exam-papers, /exam-paper-mixes, /assignable-staff|Dữ liệu cho biểu mẫu kỳ thi
+GET|/api/admin/exam-types, /exam-papers|Loại bài thi và đề đã xuất bản để chọn cho kỳ thi
+GET|/api/admin/exam-paper-mixes, /assignable-staff|Bộ đề trộn và nhân viên để chọn cho kỳ thi
 POST, PUT|/api/admin/exams, /exams/{id}|Mảng kỳ thi: tạo, sửa
 POST|/api/admin/exams/{id}/status|Đổi trạng thái kỳ thi
 DELETE|/api/admin/exams/{id}|Yêu cầu xóa (202)
-PUT|/api/admin/exams/{id}/invigilators, /examiners, /candidate-managers|Phân công
+PUT|/api/admin/exams/{id}/invigilators, /examiners|Phân công giám thị, giám khảo
+PUT|/api/admin/exams/{id}/candidate-managers|Phân công người nhập thí sinh
 GET, POST|/api/admin/exams/{id}/candidates|Danh sách, thêm thí sinh
 PUT, DELETE|/api/admin/candidates/{id}|Sửa; yêu cầu xóa (202)
 POST|/api/admin/candidates/{id}/reset-password|Cấp lại mật khẩu
-GET, POST, PUT|/api/admin/users, /users/{id}|Quản trị viên: tài khoản nhân viên
+GET, POST|/api/admin/users|Quản trị viên: danh sách, tạo tài khoản nhân viên
+PUT|/api/admin/users/{id}|Quản trị viên: sửa tài khoản; đổi vai trò, mảng hay mật khẩu phải qua duyệt chéo
 GET|/api/staff/exams, /exams/{id}|Kỳ thi người dùng được thấy
 GET|/api/staff/exams/{id}/room-plan, /login-slips|Sơ đồ phòng, phiếu đăng nhập
 GET|/api/staff/exams/{id}/sections/{sid}/monitor|Bảng theo dõi
