@@ -13,7 +13,7 @@ GRADE = f"rounded=1;arcSize=30;whiteSpace=wrap;html=1;{FONT}fillColor=#d5e8d4;st
 INITIAL = "ellipse;html=1;fillColor=#000000;strokeColor=#000000;"
 FINAL = "ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;"
 EDGE = ("endArrow=open;endSize=10;html=1;rounded=1;strokeColor=#333333;" + FONT +
-        "fontSize=12;labelBackgroundColor=#ffffff;")
+        "fontSize=13;labelBackgroundColor=#ffffff;")
 
 
 def q(s):
@@ -42,11 +42,11 @@ class Doc:
 
 
 def state_machine():
-    """Portrait layout, at most 700 wide so the 12 px labels print at 8 pt or more on a 16.5 cm column: the running
-    states at the top, the submitted state with its grading sub-machine below them."""
+    """Portrait layout, at most 700 wide so the 13 px labels print at 8 pt or more on a 16 cm column: the running
+    states at the top, the submitted state with its grading sub-machine below them. No title inside the figure: the
+    report's caption names it."""
     d = Doc()
-    d.vertex("Máy trạng thái của một lượt làm bài (attempts)", f"text;html=1;{FONT}fontSize=16;fontStyle=1;align=left;", 20, 0, 600, 30)
-    label = f"text;html=1;whiteSpace=wrap;{FONT}fontSize=12;align=left;verticalAlign=top;"
+    label = f"text;html=1;whiteSpace=wrap;{FONT}fontSize=13;align=left;verticalAlign=top;"
 
     init = d.vertex("", INITIAL, 30, 63, 26, 26)
     todo = d.vertex("Chưa bắt đầu\n(NotStarted)", STATE + "verticalAlign=middle;", 80, 45, 180, 62)
@@ -92,7 +92,7 @@ def state_machine():
             "• Thí sinh offline vẫn bị nộp đúng giờ (AttemptExpiryWorker quét mỗi 5 giây).\n"
             "• Không có nút nộp bài của thí sinh (giống Cambridge): chờ hết giờ hoặc giám thị End now.\n"
             "• Phần thi sau (Listening) chỉ mở khi mọi phần trước đã ở trạng thái Đã nộp.")
-    d.vertex(note, f"shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;{FONT}fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;",
+    d.vertex(note, f"shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;{FONT}fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;",
              20, 875, 660, 100)
 
     body = "".join(d.cells)

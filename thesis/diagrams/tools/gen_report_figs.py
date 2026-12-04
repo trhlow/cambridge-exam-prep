@@ -54,7 +54,7 @@ def exam_day():
     Steps run top to bottom so the figure fits the width of a portrait page."""
     d = Doc()
     steps = [
-        "Chuẩn bị phòng thi: mở trình duyệt khoá trên mọi máy thí sinh, vào trang đăng nhập",
+        "Chuẩn bị phòng thi: mở trình duyệt khóa trên mọi máy thí sinh, vào trang đăng nhập",
         "Thí sinh đăng nhập bằng tên đăng nhập và mật khẩu in sẵn",
         "Giám thị đọc mã PIN, thí sinh nhập PIN để mở bài thi",
         "Thí sinh làm lần lượt từng phần thi, đồng hồ đếm ngược",
@@ -137,7 +137,7 @@ def deployment():
     db = d.vertex("mysql: MySQL 8.4\nchỉ mở ở 127.0.0.1", BOX.replace("#dae8fc", "#fff2cc").replace("#6c8ebf", "#d6b656"),
                   60, 510, 340, 70)
     cyl = f"shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;{FONT}fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;"
-    files = d.vertex("App_Data: hình, audio,\nkhoá Data Protection", cyl, 450, 360, 200, 80)
+    files = d.vertex("App_Data: hình, audio,\nkhóa Data Protection", cyl, 450, 360, 200, 80)
     data = d.vertex("mysql-data", cyl, 450, 505, 200, 80)
     d.edge(cand, web, "HTTP(S), WebSocket", "exitX=0.5;exitY=1;entryX=0.3;entryY=0;")
     d.edge(staff, web, "/staff", "exitX=0.5;exitY=1;entryX=0.85;entryY=0;")

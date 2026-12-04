@@ -1,5 +1,5 @@
 {
-  "title": "Duyệt chéo hai admin: yêu cầu xoá kỳ thi",
+  "title": "Duyệt chéo hai admin: yêu cầu xóa kỳ thi",
   "participants": [
     {
       "id": "qtv",
@@ -78,7 +78,7 @@
     {
       "from": "api",
       "to": "db",
-      "label": "Xoá kỳ thi và đặt Approved (một giao dịch)"
+      "label": "Xóa kỳ thi và đặt Approved (một giao dịch)"
     },
     {
       "from": "db",
@@ -93,7 +93,7 @@
       "return": true
     },
     {
-      "note": "Từ chối: Rejected kèm lý do. Điều kiện không còn đúng: Failed kèm lý do. Người yêu cầu có thể huỷ khi còn Pending. CSDL cũng chặn: kỳ thi đã có bài làm thì không xoá được (RESTRICT).",
+      "note": "Từ chối: Rejected kèm lý do. Điều kiện không còn đúng: Failed kèm lý do. Người yêu cầu có thể huỷ khi còn Pending. CSDL cũng chặn: kỳ thi đã có bài làm thì không xóa được (RESTRICT).",
       "over": "api"
     }
   ]

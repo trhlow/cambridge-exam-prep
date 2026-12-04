@@ -66,8 +66,8 @@ GROUPS = {
 ROW, HEAD, COL_GAP, ROW_GAP, KEY_W = 22, 28, 190, 46, 52
 BRIEF = False   # portrait group figures: column names only (the full ERD keeps the types)
 
-# The group ERDs of the report, drawn for a portrait page: two columns of tables, at most about 700 wide so the 12 px
-# text prints at 8 pt on a 16.5 cm column. The content group is split in two figures. A key is drawn when both tables
+# The group ERDs of the report, drawn for a portrait page: two columns of tables, at most about 740 wide so the 13 px
+# text prints at 8 pt on a 16 cm column. The content group is split in two figures. A key is drawn when both tables
 # are in the figure, otherwise written after the column ("→ assets").
 FIGURES = {
     "content": ("Nội dung đề thi: loại bài thi và cấu trúc đề", "content", [
@@ -199,7 +199,7 @@ def table_box(d, t, x, y, w, colours, drawn=in_group):
                  "dropTarget=0;portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;",
                  0, HEAD + i * ROW, w, ROW, parent=tid, cid=rid)
         d.vertex(keys, "shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;"
-                 f"overflow=hidden;whiteSpace=wrap;html=1;{FONT}fontSize={12 if BRIEF else 10};", 0, 0, KEY_W, ROW, parent=rid)
+                 f"overflow=hidden;whiteSpace=wrap;html=1;{FONT}fontSize={13 if BRIEF else 10};", 0, 0, KEY_W, ROW, parent=rid)
         style = "fontStyle=5;" if is_pk else ""
         colour = "fontColor=#555555;" if "→" in text else ""
         d.vertex(text, "shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;"
@@ -267,7 +267,8 @@ def draw_erd(title, filename, columns, colour_of, drawn, loop_left=frozenset(), 
         left = 24 + 16 * (loops + 1)
 
     d = Doc()
-    d.vertex(title, f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=16;fontStyle=1;", 20 if BRIEF else 40, 0, 600 if BRIEF else 900, 30)
+    if not BRIEF:  # the report's figures (BRIEF) carry no title: their caption names them
+        d.vertex(title, f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=16;fontStyle=1;", 40, 0, 900, 30)
     top = 60 + 16 * len(long_keys)
 
     pos, col_x, col_w = {}, [], []
@@ -373,7 +374,7 @@ def draw_erd(title, filename, columns, colour_of, drawn, loop_left=frozenset(), 
                           (b["lane"], b["y1"]), (b["lane"], b["y2"]), (side_x(cb, b["side2"]), b["y2"])])
 
     bottom = table_bottom + 16 * len(below) + (16 if below else 0)
-    legend = ("PK khoá chính · FK khoá ngoại · UQ duy nhất" + ("" if BRIEF else " · NN bắt buộc (NOT NULL)")
+    legend = ("PK khóa chính · FK khóa ngoại · UQ duy nhất" + ("" if BRIEF else " · NN bắt buộc (NOT NULL)")
               + " · chân gà: nhiều, hai vạch: đúng một" + note)
     right = max(col_x[-1] + col_w[-1] + (bounds[len(columns)][1] - bounds[len(columns)][0] if len(columns) in bounds else 0), 600)
     d.vertex(legend, f"text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;{FONT}fontColor=#444444;",
@@ -384,17 +385,18 @@ def draw_erd(title, filename, columns, colour_of, drawn, loop_left=frozenset(), 
 
 def group_diagram(key):
     """One portrait figure of the report (FIGURES): column names only, smaller rows and gaps."""
-    global BRIEF, ROW, ROW_GAP
+    global BRIEF, ROW, ROW_GAP, FONT
     title, group, columns = FIGURES[key]
     colours = GROUPS[group][1]
     tables = {t: colours for column in columns for t in column}
     shown = lambda t, c, ref: t in tables and ref in tables
-    BRIEF, ROW, ROW_GAP = True, 20, 28  # shortcut: module switches, restored below; a layout object if this grows
+    # 13 px text: the figures are 600-740 wide and print on a 16 cm column, so it prints at 8 pt or more
+    BRIEF, ROW, ROW_GAP, FONT = True, 20, 28, FONT.replace("fontSize=12", "fontSize=13")  # shortcut: module switches, restored below; a layout object if this grows
     try:
         return draw_erd(f"ERD: {title}", f"erd-{key}.drawio", columns, tables, shown, LOOP_LEFT,
-                        " · “→ bảng”: khoá ngoại sang bảng ở hình khác", col_gap=None, left=None)
+                        " · “→ bảng”: khóa ngoại sang bảng ở hình khác", col_gap=None, left=None)
     finally:
-        BRIEF, ROW, ROW_GAP = False, 22, 46
+        BRIEF, ROW, ROW_GAP, FONT = False, 22, 46, FONT.replace("fontSize=13", "fontSize=12")
 
 
 # The whole schema on one page: the columns follow the flow staff → session → delivery → content, so most keys join
@@ -425,44 +427,44 @@ def full_diagram():
     colour_of = {t: GROUPS[group_of[t]][1] for t in cols}
     return draw_erd(f"ERD toàn bộ: {len(cols)} bảng của hệ thống thi", "erd-full.drawio", FULL_COLUMNS, colour_of, all_but_audit,
                     {("answer_keys", "question_id"), ("security_events", "attempt_id")},
-                    " · “→ users”: khoá ngoại ghi người tạo, duyệt, chấm, gửi, thao tác (không vẽ đường) · màu theo nhóm như ERD tổng quan")
+                    " · “→ users”: khóa ngoại ghi người tạo, duyệt, chấm, gửi, thao tác (không vẽ đường) · màu theo nhóm như ERD tổng quan")
 
 
 def overview():
     """The four groups with their tables, and one arrow per pair of groups that refer to each other: content on the
     left, sessions and delivery on the right, accounts as a band underneath, so every arrow is straight or turns once
-    outside the boxes and none crosses another."""
+    outside the boxes and none crosses another. About 900 wide with 16-18 px text, so it prints at 8 pt or more on
+    a 16 cm column; no title inside, the report's caption names it."""
     d = Doc()
-    d.vertex(f"Lược đồ cơ sở dữ liệu: {len(cols)} bảng trong 4 nhóm", f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=16;fontStyle=1;", 40, 0, 700, 30)
-    LINE, W = 26, 380
+    LINE, W = 30, 320
 
     def box(key, x, y, w=W, across=False):
         title, (fill, stroke), columns = GROUPS[key]
         tables = [t for col in columns for t in col]
-        h = 44 + LINE * (1 if across else len(tables))
-        gid = d.vertex(title, f"swimlane;html=1;startSize=34;{FONT}fontSize=15;fontStyle=1;fillColor={fill};strokeColor={stroke};rounded=1;",
+        h = 50 + LINE * (1 if across else len(tables))
+        gid = d.vertex(title, f"swimlane;html=1;startSize=40;{FONT}fontSize=18;fontStyle=1;fillColor={fill};strokeColor={stroke};rounded=1;",
                        x, y, w, h + 6)
         if across:
-            d.vertex("   ·   ".join(f"{t} ({len(cols[t])} cột)" for t in tables), f"text;html=1;align=center;verticalAlign=middle;{FONT}fontSize=14;",
-                     0, 38, w, LINE, parent=gid)
+            d.vertex("   ·   ".join(f"{t} ({len(cols[t])} cột)" for t in tables), f"text;html=1;align=center;verticalAlign=middle;{FONT}fontSize=18;",
+                     0, 44, w, LINE, parent=gid)
         else:
             for i, t in enumerate(tables):
-                d.vertex(f"{t}  ({len(cols[t])} cột)", f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=14;spacingLeft=12;",
-                         0, 38 + LINE * i, w, LINE, parent=gid)
+                d.vertex(f"{t}  ({len(cols[t])} cột)", f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=18;spacingLeft=12;",
+                         0, 44 + LINE * i, w, LINE, parent=gid)
         return x, y, w, h + 6
 
     content = box("content", 40, 60)
-    exams = box("exams", 700, 60)
-    delivery = box("delivery", 700, exams[1] + exams[3] + 70)
+    exams = box("exams", 540, 60)
+    delivery = box("delivery", 540, exams[1] + exams[3] + 70)
     band_y = max(content[1] + content[3], delivery[1] + delivery[3]) + 90
-    accounts = box("accounts", 40, band_y, w=1040, across=True)
+    accounts = box("accounts", 40, band_y, w=820, across=True)
 
     links = defaultdict(set)
     for (t, c), ref in fks.items():
         a, b = group_of[t], group_of[ref]
         if a != b:
             links[(a, b)].add(f"{t}.{c}")
-    style = (f"endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#444444;{FONT}fontSize=12;labelBackgroundColor=#ffffff;")
+    style = (f"endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#444444;{FONT}fontSize=17;labelBackgroundColor=#ffffff;")
     cx, cy, cw, ch = content
     ex, ey, ew, eh = exams
     dx, dy, dw, dh = delivery
@@ -477,9 +479,9 @@ def overview():
         ("exams", "accounts"): [(ex + ew, ey + 60), (ex + ew + 50, ey + 60), (ex + ew + 50, ay + ah / 2), (ax + aw, ay + ah / 2)],
     }
     for pair, columns_ in sorted(links.items()):
-        d.path(style, routes[pair], f"{len(columns_)} khoá ngoại")
-    d.vertex("Mũi tên: nhóm chứa khoá ngoại → nhóm được tham chiếu (số khoá ngoại). Chi tiết từng nhóm ở các sơ đồ erd-*.",
-             f"text;html=1;align=left;verticalAlign=middle;{FONT}fontColor=#444444;", 40, ay + ah + 20, 1000, 24)
+        d.path(style, routes[pair], f"{len(columns_)} khóa ngoại")
+    d.vertex("Mũi tên: nhóm chứa khóa ngoại → nhóm được tham chiếu (số khóa ngoại).",
+             f"text;html=1;align=left;verticalAlign=middle;{FONT}fontSize=17;fontColor=#444444;", 40, ay + ah + 20, 820, 24)
     d.save("erd.drawio", "ERD tổng quan")
     return links
 
