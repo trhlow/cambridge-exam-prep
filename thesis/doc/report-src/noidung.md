@@ -12,8 +12,8 @@ Cuối cùng, tôi xin cảm ơn gia đình và bạn bè đã luôn động vi�
 Dù đã cố gắng, báo cáo khó tránh khỏi thiếu sót. Tôi rất mong nhận được ý kiến đóng góp của quý thầy cô để báo cáo được hoàn thiện hơn.
 @sign Vĩnh Long, ngày … tháng … năm 2026|Sinh viên thực hiện|(Ký và ghi rõ họ tên)||Trần Hoàng Long
 
-@nhanxet NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN|Giảng viên hướng dẫn|ThS. Nhan Minh Phúc
-@nhanxet NHẬN XÉT CỦA GIẢNG VIÊN CHẤM ĐỒ ÁN|Giảng viên chấm
+@nhanxet NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN|Giảng viên hướng dẫn|33
+@nhanxet NHẬN XÉT CỦA GIẢNG VIÊN CHẤM ĐỒ ÁN|Giảng viên chấm|32
 
 @toc MỤC LỤC
 
@@ -189,7 +189,7 @@ Bộ hướng dẫn của ITC về thi trên máy tính và qua Internet đượ
 Hướng dẫn của ITC|Hệ quả đối với thiết kế
 Bài thi tính giờ phải phản hồi ngay, độ trễ trên màn hình không quá 2 giây; thời gian chuyển câu và ghi nhận câu trả lời không tính vào thời gian làm bài [@itc, tr. 15–16].|Câu trả lời được lưu ngầm, không chặn thao tác của thí sinh; đồng hồ do máy chủ tính từ lúc bắt đầu.
 Giảm thiểu ảnh hưởng của treo máy và mất kết nối, không để mất thông tin [@itc, tr. 16].|Câu trả lời được giữ lại ở trình duyệt và gửi lại khi có mạng; máy chủ tự nộp bài khi hết giờ kể cả khi thí sinh ngoại tuyến.
-Thiết kế “an toàn khi lỗi”: ngăn thí sinh vô tình thoát bài, thông báo lỗi rõ ràng [@itc, tr. 15].|Thí sinh không có nút nộp bài; bài thi chạy trong trình duyệt khóa.
+Thiết kế “an toàn khi lỗi”: không để thí sinh vô tình thoát khỏi bài thi, và thông báo lỗi phải rõ ràng [@itc, tr. 15].|Thí sinh không có nút nộp bài; bài thi chạy trong trình duyệt khóa.
 Hiển thị tên bài thi, số câu và hướng dẫn ở cùng vị trí trên mọi trang [@itc, tr. 17].|Bố cục màn hình thí sinh cố định theo bài thi máy của Cambridge.
 Tạo đủ cơ hội để thí sinh làm quen với phần mềm và thiết bị thi [@itc, tr. 20].|Mục đích chính của hệ thống: cho thí sinh thi thử trên giao diện giống bài thi thật.
 Thí sinh phải được xác thực ở mức phù hợp trước khi làm bài [@itc, tr. 32].|Tài khoản cấp riêng, mã PIN của buổi thi, khóa tài khoản khi nhập sai nhiều lần.
@@ -377,7 +377,7 @@ QT05|*End now* ở cấp phần thi kết thúc bài ngay, không hoàn tác đ�
 QT06|Tua lại phần nghe và cộng giờ bù là hai thao tác riêng; chỉ tua khi thí sinh không bị tạm dừng và không quá phần đã phát.|[@invig, tr. 20]
 QT07|Không cộng giờ cho thời gian đi vệ sinh; thời gian cộng thêm theo kế hoạch cố định từ lúc thí sinh bắt đầu, sự cố được bù bằng giờ bù riêng.|[@booklet, tr. 13] và thiết kế của đồ án
 QT08|Mỗi phòng thi có ít nhất một giám thị cho 25 thí sinh; hệ thống cảnh báo khi thiếu.|[@booklet, tr. 4]
-QT09|Xóa đề, kỳ thi, thí sinh, bộ đề trộn và thay đổi tài khoản nhân viên phải được một quản trị viên khác duyệt.|Trung tâm, 16/10
+QT09|Mọi thao tác xóa đề, kỳ thi, thí sinh, bộ đề trộn và mọi thay đổi tài khoản nhân viên phải được một quản trị viên khác duyệt.|Trung tâm, 16/10
 QT10|Hai máy kề nhau không làm cùng một mã đề; đề của thí sinh cố định từ lúc bắt đầu phần thi.|Trung tâm, 20/10 và 29/10
 QT11|Bài Writing được chia ngẫu nhiên và đều cho giám khảo; giám khảo chỉ thấy mã bài, không thấy tên thí sinh và bảng điểm; thí sinh không bao giờ thấy điểm.|Trung tâm, 29/10
 QT12|Mỗi người chỉ thấy đề, kỳ thi, thí sinh thuộc phần việc của mình; quản trị viên thấy tất cả.|Trung tâm, 29/10
@@ -423,7 +423,7 @@ Chu kỳ nhịp kiểm tra kết nối của máy thí sinh|5 giây|Đồng hồ
 Cửa sổ trực tuyến|15 giây|Không có nhịp kiểm tra kết nối trong 15 giây thì coi là ngoại tuyến
 ClientTimeoutInterval (thời gian chờ của máy chủ SignalR)|12 giây|Kết nối im lặng quá thời gian này bị ngắt
 Chu kỳ giữ kết nối của trình duyệt|4 giây|Nhỏ hơn một nửa thời gian chờ của máy chủ
-Gộp thông điệp báo phần thi thay đổi|500 mili giây|Tối đa hai lần tải lại mỗi giây cho mỗi phần thi
+Gộp các thông điệp báo phần thi đã thay đổi|500 mili giây|Tối đa hai lần tải lại mỗi giây cho mỗi phần thi
 Trang theo dõi tự tải lại|20 giây hoặc 3 giây|20 giây khi có SignalR, 3 giây khi mất kết nối SignalR
 Quét bài hết giờ|5 giây|Kèm 5 giây ân hạn cho lần tự lưu cuối
 Tự lưu: chờ sau thay đổi cuối|800 mili giây|Không quá 3 giây kể từ thay đổi chưa gửi đầu tiên
@@ -605,14 +605,14 @@ Bảng 3.22 liệt kê các công nghệ và phiên bản được dùng trong m
 |table| Công nghệ và phiên bản | 4.5,4.5,7.5
 Thành phần|Công nghệ|Ghi chú
 Máy chủ|.NET 10, ASP.NET Core, C#|SDK 10.0.401
-Truy cập dữ liệu|EF Core 10, MySql.EntityFrameworkCore 10.0.9|Nhà cung cấp của Oracle, vì Pomelo chưa có bản cho EF Core 10
+Truy cập dữ liệu|EF Core 10|Nhà cung cấp MySql.EntityFrameworkCore 10.0.9 của Oracle, vì Pomelo chưa có bản cho EF Core 10
 Cơ sở dữ liệu|MySQL 8.4|InnoDB, bảng mã utf8mb4
 Thời gian thực|ASP.NET Core SignalR; @microsoft/signalr 8|Chủ yếu dùng WebSocket
 Giao diện|React 19, TypeScript 6, Vite 8|Làm sạch HTML bằng DOMPurify 3
 Làm sạch HTML máy chủ|HtmlSanitizer 9|
 Bộ chuyển đề|Python 3, PyMuPDF 1.28|ffmpeg cho công cụ tách bản ghi Listening
 Kiểm thử|xUnit v3, Vitest 5, Testing Library, Playwright 1.56, pytest|
-Triển khai|Docker, Docker Compose, nginx|
+Triển khai|Docker Compose, nginx|Chạy trên Docker
 Quản lý dự án|Git, GitHub, Jira|
 |end|
 Quy mô mã nguồn tại thời điểm viết báo cáo được trình bày trong Bảng 3.23. Số liệu là số dòng của các tệp trong kho mã, và phần mã máy chủ không tính các migration sinh tự động.
@@ -740,14 +740,14 @@ STT|Tình huống|Kết quả quan sát|Đánh giá
 7|Thông báo cho cả phòng và một thí sinh|Cả phòng 6/6 sau tối đa 180 ms; thông báo riêng chỉ đến đúng người|Đạt
 8|Mất mạng 1 phút rồi vào lại|Trang giám thị báo *Offline* sau 9 giây, có cảnh báo; đồng hồ vẫn chạy; câu trả lời chọn lúc mất mạng được lưu khi có mạng|Đạt
 9|Đổi sang máy khác|Máy cũ về màn hình đăng nhập; máy mới tiếp tục cùng lượt làm bài và không hiện lại thông báo đã đọc|Đạt
-10|Cộng giờ bù sự cố; *End in*|+5 phút: thời gian còn lại tăng 300 giây; *End in* 2 phút: tự nộp khi hết 2 phút|Đạt
+10|Cộng giờ bù sự cố; *End in*|+5 phút: thời gian còn lại tăng 300 giây; *End in* 2 phút: bài tự nộp đúng 2 phút sau|Đạt
 11|Listening: tua lại 1 phút và cộng 1 phút|Vị trí phát từ 75 giây về 16 giây; hộp cộng giờ mở sẵn 1 phút|Đạt
 12|B1 Writing Part 2 chọn một câu|*1 of 1 question selected*; gọi thẳng API để chọn thêm câu bị từ chối với mã 409|Đạt
 13|Kết thúc sớm một thí sinh (*End now*)|Màn hình kết thúc sau 145 ms, ghi *Ended by invigilator*, không hoàn tác được|Đạt
 14|Hết giờ tự nộp|Cả 6 thí sinh tự nộp trong 15 giây sau giờ kết thúc, kể cả thí sinh thêm 25 % giờ (37,5 phút) và máy đã tắt|Đạt
 15|Chấm Writing ẩn danh, điểm Speaking, bảng điểm, CSV|Điểm 6 tự động + 7 Writing = 13/60, trạng thái đã chấm xong; Speaking 30/45 quy đổi thành 124; CSV đọc đúng tiếng Việt, có các cột thang Cambridge|Đạt
 16|Xóa thí sinh cần quản trị viên khác duyệt|Chưa xóa khi chờ duyệt; người yêu cầu không có nút duyệt; sau khi quản trị viên thứ hai duyệt thì xóa và ghi nhật ký|Đạt
-17|Giám thị xem nhật ký thao tác, tải CSV|Nhật ký 27 dòng gồm báo bắt đầu, tạm dừng, làm tiếp, cộng giờ, thông báo, *End in*, *End now*, tua Listening; CSV 27 dòng kèm tiêu đề|Đạt
+17|Giám thị xem nhật ký thao tác, tải CSV|Nhật ký 27 dòng gồm báo bắt đầu, tạm dừng, làm tiếp, cộng giờ, thông báo, *End in*, *End now*, tua Listening; tệp CSV cũng có 27 dòng, kèm dòng tiêu đề|Đạt
 |end|
 Các số đo trong bảng cho thấy lệnh của giám thị đến màn hình thí sinh trong khoảng 145 đến 224 mili giây, kể cả khi áp dụng cho cả phòng. Tình huống 14 kiểm chứng trực tiếp nguyên tắc đồng hồ do máy chủ tính, vì thí sinh đã tắt máy vẫn được nộp bài đúng giờ.
 ## Kết quả kiểm thử tải
@@ -759,7 +759,8 @@ Tổng yêu cầu; lỗi máy chủ|10 322; 0|12 681; 0|12 676; 0|12 654; 0
 Lưu câu trả lời p50/p95/p99 (ms)|17/27/35|15/29/73|11/17/55|19/65/177
 Nhịp kiểm tra kết nối p50/p95/p99 (ms)|118/144/161|208/334/546|219/265/502|406/523/849
 Đăng nhập thí sinh p50/p95 (ms)|65/72|65/76|59/71|100/124
-Lệnh tạm dừng đến màn hình thí sinh|10/10, 16 ms|20/20, 73 ms|20/20, tối đa 20 ms|20/20, 128 ms
+Lệnh tạm dừng: số thí sinh nhận được|10/10|20/20|20/20|20/20
+Lệnh tạm dừng: thời gian đến màn hình thí sinh (ms)|16|73|tối đa 20|128
 Số lần SignalR phải nối lại|0|0|0|0
 |end|
 Các lần lưu bị từ chối với mã 409 (3, 6, 5 và 11 lần) đều thuộc những thí sinh đang bị tạm dừng, đúng như thiết kế. Lần chạy ngày 25/11 kiểm tra lại mã nguồn sau đợt hoàn thiện. Trong lần này, máy xách tay còn chạy một trình giả lập Android chiếm khoảng hai lõi CPU, nên mọi thời gian phản hồi đều cao hơn lần 07/11. Riêng việc đăng nhập, vốn chủ yếu là băm mật khẩu và không đổi mã nguồn, cũng chậm khoảng 1,7 lần. Số yêu cầu và số lỗi máy chủ vẫn như cũ. ITC khuyến nghị độ trễ trên màn hình không quá 2 giây [@itc, tr. 15]. Thao tác mà thí sinh cảm nhận trực tiếp là lưu câu trả lời, với phân vị 99 cao nhất là 177 ms. Nhịp kiểm tra kết nối là yêu cầu chạy nền, nên độ trễ dưới 1 giây không ảnh hưởng đến thao tác. Còn lệnh của giám thị mất từ 16 đến 128 ms để đến màn hình thí sinh.
@@ -862,7 +863,8 @@ PUT|/api/candidate/sections/{id}/selections|Chọn câu ở B1 Writing Part 2
 GET|/api/assets/{id}|Hình, âm thanh theo quyền của người đọc
 GET|/api/site, /api/site/logo|Công khai
 PUT, POST|/api/admin/site, /api/admin/site/logo|Mảng trung tâm
-GET|/api/admin/papers, /papers/{id}, /papers/sections, /papers/blank-layouts|Mảng đề thi
+GET|/api/admin/papers, /papers/{id}|Mảng đề thi: danh sách, xem đề
+GET|/api/admin/papers/sections, /papers/blank-layouts|Mảng đề thi: danh sách phần thi và các khung đề trắng
 POST|/api/admin/papers/import, /convert, /blank|Nhập gói đề, nhập từ PDF, đề trắng
 POST|/api/admin/papers/{id}/publish|Xuất bản
 DELETE|/api/admin/papers/{id}|Yêu cầu xóa (202)

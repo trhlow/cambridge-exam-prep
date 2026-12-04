@@ -5,7 +5,7 @@
 
 Keeps the template's two cover pages (section 1) with their logo, fills the title and student, and replaces the rest
 with the content of noidung.md. Faculty rules (0_MOT_SO_QUY_DINH_CHUNG_2026.doc): Times New Roman 13 pt, 1.5 lines,
-6 pt before and after, margins 2/2/3/1.5 cm, page number bottom right, chapters and sections numbered 1, 1.1, 1.1.1
+6 pt before and after, margins 2/2/3/2 cm (the template's right margin; the rules text says 1.5 cm, the template wins), page number bottom right, chapters and sections numbered 1, 1.1, 1.1.1
 (the template's Heading 1-3 list "CHƯƠNG %1:"), IEEE references numbered in dictionary order. Tables are captioned
 above, figures below, numbered per chapter with SEQ fields so Word builds the lists of tables and figures.
 
@@ -43,8 +43,8 @@ TITLE = "XÂY DỰNG WEBSITE HỖ TRỢ THI CHỨNG CHỈ TIẾNG ANH CAMBRIDGE"
 STUDENT = {"Sinh viên:": "Trần Hoàng Long", "Lớp:": "DA23TTA", "MSSV:": "110123025", "GVHD:": "ThS. Nhan Minh Phúc"}
 FONTS = {bold: pymupdf.Font(fontfile=os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", name))
          for bold, name in ((False, "times.ttf"), (True, "timesbd.ttf"))}
-TEXT_WIDTH_TWIPS = 9355  # A4 21 cm - 3 cm - 1.5 cm
-TEXT_WIDTH_CM, TEXT_HEIGHT_CM = 16.5, 25.7  # portrait text area; landscape is 25.2 x 17
+TEXT_WIDTH_TWIPS = 9072  # A4 21 cm - 3 cm - 2 cm, the template's own dotted-line tab stop
+TEXT_WIDTH_CM, TEXT_HEIGHT_CM = 16.0, 25.7  # portrait text area; landscape is 25.2 x 17
 CAPTION_ROOM_CM = 2.5  # a caption of up to two lines under a figure that fills the page
 CELL_PAD_CM = 0.38  # left and right cell margins of Table Grid (0.19 cm each)
 
@@ -143,10 +143,15 @@ def setup_styles(doc):
     for name in ("Heading 1", "Heading 2"):
         for tag in ("w:sz", "w:szCs"):
             set_child(rpr(styles[name].element), tag, **{"w:val": 28})
+    # as the template: 12 pt before, 3 pt after; Heading 2 justified, Heading 3 left
     for name in ("Heading 2", "Heading 3"):
         p = ppr(styles[name].element)
-        set_child(p, "w:spacing", **{"w:before": 240, "w:after": 120, "w:line": 360, "w:lineRule": "auto"})
-        set_child(p, "w:jc", **{"w:val": "both"})
+        set_child(p, "w:spacing", **{"w:before": 240, "w:after": 60, "w:line": 360, "w:lineRule": "auto"})
+        if name == "Heading 2":
+            set_child(p, "w:jc", **{"w:val": "both"})
+        else:
+            for old in p.findall(qn("w:jc")):
+                p.remove(old)
         order_ppr(p)
     # Heading 3 stays as in the template: bold 13 pt, not italic
 
@@ -182,8 +187,7 @@ def setup_styles(doc):
         p = ppr(styles[name].element)
         tabs = set_child(p, "w:tabs")
         tabs.append(el("w:tab", **{"w:val": "right", "w:leader": "dot", "w:pos": TEXT_WIDTH_TWIPS}))
-        set_child(p, "w:spacing", **{"w:before": 60, "w:after": 60, "w:line": 312, "w:lineRule": "auto"})
-        order_ppr(p)
+        order_ppr(p)  # spacing and line height stay as the template sets them (1.5 lines)
 
     # links (URLs in the references) are black like all text
     link = doc.styles["Hyperlink"].element
@@ -433,10 +437,9 @@ def landscape_footers(doc):
 
 def fill_footer(doc):
     """As the template: the rule over the footer ends where "SVTH: name" ends, and the page number sits just after
-    that, 172 twips to the right. The template's tab stop and number frame are placed for its 2 cm right margin; the
-    faculty's 1.5 cm one makes the text 0.5 cm wider, so both move with it."""
+    that, 172 twips to the right, computed from the margins (the template's 3 / 2 cm)."""
     sec = doc.sections[1]
-    sec.left_margin, sec.right_margin = Cm(3), Cm(1.5)
+    sec.left_margin, sec.right_margin = Cm(3), Cm(2)
     sec.top_margin, sec.bottom_margin = Cm(2), Cm(2)
     text_w = sec.page_width.twips - sec.left_margin.twips - sec.right_margin.twips
     footer = sec.footer
@@ -565,7 +568,7 @@ class Builder:
         # never after the leading "/", which would end the line on a lone "/"
         rows = [[re.sub(r"\S{21,}", lambda m: m.group()[0] + m.group()[1:].replace("/", "/\u200b"), c) for c in r]
                  for r in rows]
-        widths = table_widths(rows, widths)
+        widths = table_widths(rows, [w * min(1, TEXT_WIDTH_CM / sum(widths)) for w in widths])
         # a column is centred only when all its cells are short (numbers, codes), never half and half
         short = [all(len(r[j]) < 18 for r in rows[1:]) for j in range(len(rows[0]))]
         self.tables += 1
@@ -655,21 +658,25 @@ class Builder:
                     self.para().paragraph_format.left_indent = Cm(8)
             first = False
 
-    def comment_page(self, title, signer, name=""):
-        """The centred title, a blank line, 28 dotted writing lines (a tab with a dot leader to the right margin), then
-        the same signature block as Lời cam đoan and Lời cảm ơn: place and date, the signer, "(Ký và ghi rõ họ tên)",
-        room to sign and the name when it is known."""
+    def comment_page(self, title, signer, lines):
+        """As the template: the centred title, two blank lines, the dotted writing lines (a tab with a dot leader to
+        the right margin; 33 for the supervisor, 32 for the examiner), a blank line, then the signer in bold and
+        "(Ký và ghi rõ họ tên)" under it, both right-aligned."""
         self.unnumbered(title, in_toc=False)
-        for n in range(29):
+        for n in range(2 + lines + 1):
             p = self.para(align=WD_ALIGN_PARAGRAPH.JUSTIFY)
             pf = p.paragraph_format
             pf.space_before, pf.space_after, pf.line_spacing, pf.first_line_indent = Pt(0), Pt(0), Pt(16), Cm(0)  # single line of 14 pt, as the template
-            if n:
+            if 2 <= n < 2 + lines:
                 tabs = set_child(ppr(p._p), "w:tabs")
                 tabs.append(el("w:tab", **{"w:val": "right", "w:leader": "dot", "w:pos": TEXT_WIDTH_TWIPS}))
                 order_ppr(p._p.pPr)
                 p.add_run("\t")
-        self.sign(f"Vĩnh Long, ngày … tháng … năm 2026|{signer}|(Ký và ghi rõ họ tên)||{name}")
+        for text, bold in ((signer, True), ("(Ký và ghi rõ họ tên)", False)):
+            p = self.para(align=WD_ALIGN_PARAGRAPH.RIGHT)
+            pf = p.paragraph_format
+            pf.space_before, pf.space_after, pf.line_spacing, pf.first_line_indent = Pt(0), Pt(0), Pt(16), Cm(0)
+            p.add_run(text).bold = bold
 
     def toc(self, title, instr):
         self.unnumbered(title, in_toc=title != "MỤC LỤC")
@@ -677,7 +684,7 @@ class Builder:
 
     def abbrev(self, lines):
         rows = [["Chữ viết tắt", "Ý nghĩa"]] + [l.split("|", 1) for l in lines]
-        widths = table_widths(rows, [3.5, 13])
+        widths = table_widths(rows, [3.5, TEXT_WIDTH_CM - 3.5])
         t = self.doc.add_table(rows=len(rows), cols=2)
         self.sect.addprevious(t._tbl)
         t.style = self.doc.styles["Table Grid"]
@@ -763,8 +770,8 @@ def build():
         elif line.startswith("@sign "):
             b.sign(line[6:])
         elif line.startswith("@nhanxet "):
-            title, signer, *name = line[9:].split("|")
-            b.comment_page(title, signer, name[0] if name else "")
+            title, signer, lines_n = line[9:].split("|")
+            b.comment_page(title, signer, int(lines_n))
         elif line.startswith("@toc "):
             b.toc(line[5:], 'TOC \\o "1-3" \\h \\z \\u')
         elif line.startswith("@lot "):
@@ -792,9 +799,13 @@ def build():
 
     landscape_footers(doc)
 
-    # all text black (the template leaves a few coloured runs)
+    # all text black (the template leaves a few coloured runs), except the covers' red "ISO 9001:2015" as the template
+    iso = {c for r in doc.element.body.iter(qn("w:r")) if "ISO" in "".join(t.text or "" for t in r.iter(qn("w:t")))
+           for c in r.iter(qn("w:color"))}
     for part in [doc.element.body] + [s.footer._element for s in doc.sections]:
         for color in part.iter(qn("w:color")):
+            if color in iso:
+                continue
             for attr in ("w:themeColor", "w:themeShade", "w:themeTint"):
                 color.attrib.pop(qn(attr), None)
             color.set(qn("w:val"), "000000")
