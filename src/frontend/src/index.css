@@ -82,12 +82,7 @@ button {
   letter-spacing: 0.02em;
 }
 
-.logo-sub {
-  font-size: 15px;
-  margin-top: 4px;
-}
-
-/* An uploaded logo (VE-24) keeps the header height. */
+/* Victory's logo or an uploaded one (VE-24) keeps the header height. */
 .logo-image {
   display: block;
   max-height: 40px;
