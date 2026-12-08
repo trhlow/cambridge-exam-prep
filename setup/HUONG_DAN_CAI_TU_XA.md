@@ -127,12 +127,12 @@ Tài khoản demo:
 
 | Vai | Địa chỉ | Tên đăng nhập | Mật khẩu |
 |---|---|---|---|
-| Quản trị | `http://<IP>:8080/staff` | `hoanglong` | `19072005` |
-| Quản trị thứ hai | `http://<IP>:8080/staff` | `admin2` | `19072005` |
-| Giám thị | `http://<IP>:8080/staff` | `giamthi` | `victory-invig` |
-| Giám khảo | `http://<IP>:8080/staff` | `giamkhao` | `19072005` |
+| Quản trị | `http://<IP>:8080/staff` | `hoanglong` | `123456` |
+| Quản trị thứ hai | `http://<IP>:8080/staff` | `admin2` | `123456` |
+| Giám thị | `http://<IP>:8080/staff` | `giamthi` | `123456` |
+| Giám khảo | `http://<IP>:8080/staff` | `giamkhao` | `123456` |
 
-Hai kỳ thi demo có sẵn chỉ có một thí sinh. Để mỗi máy con một thí sinh, tạo một kỳ thi thử:
+Hai kỳ thi demo có sẵn chưa có thí sinh. Để mỗi máy con một thí sinh, tạo một kỳ thi thử:
 
 1. Vào `/staff`, đăng nhập `hoanglong`, bấm **New exam**, điền tên, chọn **A2 Key for Schools**, chọn đề cho từng phần thi, đặt **Computers per row** bằng số máy mỗi dãy, bấm **Create exam**.
 2. Bấm **Add candidates**, dán danh sách thí sinh mỗi dòng một người theo mẫu `0001,Nguyen,An,0,1` (số báo danh, họ, tên, phần trăm thêm giờ, số máy), bấm **Add**.

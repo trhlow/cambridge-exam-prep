@@ -220,12 +220,12 @@ Tài khoản demo (bảng đầy đủ trong `README.md`):
 
 | Vai | Tên đăng nhập | Mật khẩu |
 |---|---|---|
-| Admin | `hoanglong` | `19072005` |
-| Admin thứ hai | `admin2` | `19072005` |
-| Giám thị | `giamthi` | `victory-invig` |
-| Giám khảo | `giamkhao` | `19072005` |
+| Admin | `hoanglong` | `123456` |
+| Admin thứ hai | `admin2` | `123456` |
+| Giám thị | `giamthi` | `123456` |
+| Giám khảo | `giamkhao` | `123456` |
 
-Hai kỳ thi demo chỉ có một thí sinh. Muốn mỗi máy con một thí sinh, hãy tạo một kỳ thi thử:
+Hai kỳ thi demo chưa có thí sinh. Muốn mỗi máy con một thí sinh, hãy tạo một kỳ thi thử:
 
 1. Trên máy giám thị, vào `/staff`, đăng nhập `hoanglong`, bấm **New exam**.
 2. Điền **Name** (ví dụ `Thử phòng máy`), **Exam** `A2 Key for Schools`, **Date**, **Room**. Ở mục **Papers**:

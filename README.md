@@ -152,17 +152,17 @@ Mở http://localhost:8080 (thí sinh) và http://localhost:8080/staff (nhân s�
 
 | Vai trò | Địa chỉ | Tên đăng nhập | Mật khẩu |
 |---|---|---|---|
-| Admin | `/staff` | `hoanglong` | `19072005` |
-| Admin thứ hai (duyệt yêu cầu) | `/staff` | `admin2` | `19072005` |
-| Quản trị viên (cả bốn mảng) | `/staff` | `quantri` | `19072005` |
-| Giám khảo | `/staff` | `giamkhao` | `19072005` |
-| Giám thị | `/staff` | `giamthi` | `victory-invig` |
-| Thí sinh (Trần Hoàng Long) | `/` | `hoanglong` | `19072005`, mã PIN `4821` |
-| Thí sinh kỳ thi B1 | `/` | `hoanglongb1` | `19072005`, mã PIN `4821` |
+| Admin | `/staff` | `hoanglong` | `123456` |
+| Admin thứ hai (duyệt yêu cầu) | `/staff` | `admin2` | `123456` |
+| Quản trị viên (cả bốn mảng) | `/staff` | `quantri` | `123456` |
+| Giám khảo | `/staff` | `giamkhao` | `123456` |
+| Giám thị | `/staff` | `giamthi` | `123456` |
+
+Mỗi lần API khởi động, các tài khoản này được đặt lại đúng mật khẩu và tên ở trên. Kỳ thi demo chưa có thí sinh: đăng nhập `quantri` (hoặc admin), mở kỳ thi, bấm **Add candidates**, rồi **Login slips** để in tên đăng nhập và mật khẩu ngẫu nhiên của từng thí sinh; mã PIN của kỳ thi demo là `4821`.
 
 Có hai kỳ thi demo: A2 Key for Schools và B1 Preliminary for Schools (Reading → Writing → Listening). Mỗi phần thi trộn từ hai đề gốc theo vị trí máy khi có đề thật trong `setup/exam-package/sources/`, nếu không thì dùng đề mẫu tự soạn.
 
-Mỗi lần API khởi động (kể cả khi container tự chạy lại sau lỗi), hai kỳ thi demo bị xoá và tạo lại cùng bài làm của thí sinh demo (`Demo:ResetOnStart`); chỉ những kỳ thi do bộ tạo demo tạo (cột `exams.is_demo`) bị xoá, kỳ thi tự tạo thì không bao giờ. Lỗi khi tạo demo chỉ được ghi vào nhật ký, API vẫn chạy.
+Mỗi lần API khởi động (kể cả khi container tự chạy lại sau lỗi), hai kỳ thi demo bị xoá và tạo lại, cùng thí sinh và bài làm đã thêm vào chúng (`Demo:ResetOnStart`); chỉ những kỳ thi do bộ tạo demo tạo (cột `exams.is_demo`) bị xoá, kỳ thi tự tạo thì không bao giờ. Lỗi khi tạo demo chỉ được ghi vào nhật ký, API vẫn chạy.
 
 Thí sinh thật vẫn nhận tên đăng nhập kiểu Cambridge và mật khẩu ngẫu nhiên in trên phiếu. Dừng bằng `docker compose -f docker/docker-compose.yml down` (dữ liệu vẫn giữ). MySQL chỉ mở trên `127.0.0.1` của máy chủ, máy khác trong LAN không nối được.
 

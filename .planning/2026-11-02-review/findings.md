@@ -63,7 +63,7 @@ Test đều qua nhưng không phủ các tình huống dưới đây, nên mục
 
 | # | KT | Vấn đề | Vị trí |
 |---|---|---|---|
-| D1 | x | Docker luôn chạy Development: admin `hoanglong/19072005` công khai trong README, có mặt trên mọi bản cài. Mở ra LAN thì thí sinh đăng nhập `/staff` được | `docker-compose.yml:45` |
+| D1 | x | Docker luôn chạy Development: admin `hoanglong` với mật khẩu demo công khai trong README, có mặt trên mọi bản cài. Mở ra LAN thì thí sinh đăng nhập `/staff` được | `docker-compose.yml:45` |
 | D2 | ~ | Production chưa dùng được: chỉ có HTTP, cookie Secure thì đăng nhập xong 401 | `nginx.conf`, `ApiCookieOptions.cs:18` |
 | D3 | ~ | MySQL mở mọi giao diện mạng với mật khẩu mẫu | `docker-compose.yml:23` |
 | D4 | x | `ResetOnStart` xoá bài demo mỗi lần API khởi động, kể cả crash; INSTALL nói dữ liệu được giữ | `appsettings.Development.json:36` |
