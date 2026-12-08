@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using ExamPrep.Api.Realtime;
@@ -54,22 +55,27 @@ public sealed class RealtimeTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     /// <summary>What Safe Exam Browser adds to every request: SHA-256 of the absolute URL followed by the Config Key.</summary>
-    private sealed class SebHandler(string configKey, HttpMessageHandler inner) : DelegatingHandler(inner)
+    /// <remarks><paramref name="negotiateOnly"/>: like SEB on Windows, which cannot add the header to a WebSocket handshake.</remarks>
+    private sealed class SebHandler(string configKey, HttpMessageHandler inner, bool negotiateOnly = false) : DelegatingHandler(inner)
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            request.Headers.Add(SebGuard.ConfigKeyHashHeader, SebGuard.ExpectedHash(request.RequestUri!.AbsoluteUri, configKey));
+            if (!negotiateOnly || request.RequestUri!.AbsolutePath.EndsWith("/negotiate", StringComparison.Ordinal))
+            {
+                request.Headers.Add(SebGuard.ConfigKeyHashHeader, SebGuard.ExpectedHash(request.RequestUri!.AbsoluteUri, configKey));
+            }
+
             return base.SendAsync(request, cancellationToken);
         }
     }
 
-    private async Task<HubConnection> ConnectAsync(string path, string cookie, string? sebConfigKey = null)
+    private async Task<HubConnection> ConnectAsync(string path, string cookie, string? sebConfigKey = null, bool negotiateOnly = false)
     {
         var server = api.Factory.Server;
         var connection = new HubConnectionBuilder()
             .WithUrl(new Uri(server.BaseAddress, path), options =>
             {
-                options.HttpMessageHandlerFactory = _ => sebConfigKey is null ? server.CreateHandler() : new SebHandler(sebConfigKey, server.CreateHandler());
+                options.HttpMessageHandlerFactory = _ => sebConfigKey is null ? server.CreateHandler() : new SebHandler(sebConfigKey, server.CreateHandler(), negotiateOnly);
                 options.Transports = HttpTransportType.LongPolling;
                 options.Headers["Cookie"] = cookie;
             })
@@ -244,7 +250,8 @@ public sealed class RealtimeTests(ApiFixture api) : IClassFixture<ApiFixture>
             closed = true;
         }
 
-        await using var seb = await ConnectAsync(CandidateRoomHub.Path, cookie, ConfigKey);
+        // SEB on Windows sends the hash on the negotiate request only: the transport after it is still accepted.
+        await using var seb = await ConnectAsync(CandidateRoomHub.Path, cookie, ConfigKey, negotiateOnly: true);
         var refresh = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         seb.On(RoomNotifier.RefreshMethod, () => refresh.TrySetResult());
         using var admin = await api.AdminClientAsync();
@@ -253,5 +260,30 @@ public sealed class RealtimeTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.True(closed);
         await refresh.Task.WaitAsync(Soon, ct);
         Assert.Equal(HubConnectionState.Connected, seb.State);
+    }
+
+    [Fact]
+    public async Task AnExamRequiringSeb_RefusesTheLiveLineAtNegotiation_OutsideSeb()
+    {
+        api.SkipIfUnavailable();
+        const string ConfigKey = "3f7a0c5e9b2d4f6a8c1e3b5d7f9a2c4e6b8d0f1a3c5e7b9d2f4a6c8e0b1d3f5a";
+        var candidate = await api.CreateCandidateAsync(Password);
+        var cookie = await CandidateCookieAsync(candidate);
+        using (var scope = api.Factory.Services.CreateScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>().Exams.Where(e => e.Id == candidate.ExamId)
+                .ExecuteUpdateAsync(set => set.SetProperty(e => e.SebConfigKeyHash, ConfigKey), ct);
+            SebActionFilter.Forget(scope.ServiceProvider.GetRequiredService<IMemoryCache>(), candidate.ExamId);
+        }
+
+        using var client = api.Factory.CreateClient();
+        using var negotiate = new HttpRequestMessage(HttpMethod.Post, CandidateRoomHub.Path + "/negotiate?negotiateVersion=1");
+        negotiate.Headers.Add("Cookie", cookie);
+        using var withKey = new HttpRequestMessage(HttpMethod.Post, CandidateRoomHub.Path + "/negotiate?negotiateVersion=1");
+        withKey.Headers.Add("Cookie", cookie);
+        withKey.Headers.Add(SebGuard.ConfigKeyHashHeader, SebGuard.ExpectedHash(new Uri(client.BaseAddress!, withKey.RequestUri!).AbsoluteUri, ConfigKey));
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.SendAsync(negotiate, ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(withKey, ct)).StatusCode);
     }
 }

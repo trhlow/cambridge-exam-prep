@@ -124,6 +124,7 @@ app.Use((context, next) =>
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(SebActionFilter.GuardNegotiateAsync);
 app.MapControllers();
 app.MapHub<StaffRoomHub>(StaffRoomHub.Path);
 app.MapHub<CandidateRoomHub>(CandidateRoomHub.Path);

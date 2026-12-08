@@ -51,9 +51,9 @@ public sealed class StaffRoomHub(ExamPrepDbContext db) : Hub
 /// VE-13: the candidate's live line. While connected the candidate counts as online; an invigilator's pause, time
 /// change, rewind or message tells the browser to ask for the clock at once instead of at the next heartbeat.
 /// Closing the tab or losing the network shows the candidate offline straight away. An exam that requires Safe Exam
-/// Browser accepts the connection only with SEB's Config Key hash, as every candidate request (VE-28); a refused
-/// connection raises no warning, because SEB may not add its header to a WebSocket handshake, and the browser then
-/// keeps to the heartbeat every 5 s.
+/// Browser accepts the connection only with SEB's Config Key hash, as every candidate request (VE-28): SEB sends it on
+/// the negotiate request (<see cref="SebActionFilter.GuardNegotiateAsync"/>) but not on a WebSocket handshake, so a
+/// transport carrying a negotiated <c>id</c> passes; only one that skipped negotiation must carry the hash itself.
 /// </summary>
 [Authorize(Policy = CandidateAuthDefaults.ExamPolicy)]
 public sealed class CandidateRoomHub(ExamPrepDbContext db, RoomNotifier notifier, TimeProvider clock, IMemoryCache cache, ILogger<CandidateRoomHub> logger) : Hub
@@ -64,7 +64,9 @@ public sealed class CandidateRoomHub(ExamPrepDbContext db, RoomNotifier notifier
     public override async Task OnConnectedAsync()
     {
         var candidateId = Context.User!.GetCandidateId();
-        if (Context.GetHttpContext() is not { } http || !await SebActionFilter.PassesAsync(db, cache, http.Request, Context.User!.GetExamId()))
+        // SignalR answers 404 to an unknown id, so an id here means the negotiate request passed GuardNegotiateAsync.
+        if (Context.GetHttpContext() is not { } http
+            || (!http.Request.Query.ContainsKey("id") && !await SebActionFilter.PassesAsync(db, cache, http.Request, Context.User!.GetExamId())))
         {
             logger.LogWarning("Live connection of candidate {CandidateId} refused: no valid Safe Exam Browser Config Key hash.", candidateId);
             Context.Items[RefusedItem] = true;

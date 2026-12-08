@@ -2,8 +2,10 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using ExamPrep.Api.Auth;
+using ExamPrep.Api.Realtime;
 using ExamPrep.Domain.Enums;
 using ExamPrep.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
@@ -99,6 +101,24 @@ public sealed class SebActionFilter(ExamPrepDbContext db, IMemoryCache cache, Se
             return db.Exams.AsNoTracking().Where(e => e.Id == examId).Select(e => e.SebConfigKeyHash).SingleOrDefaultAsync();
         });
         return configKey is null || SebGuard.Passes(request, configKey);
+    }
+
+    /// <summary>
+    /// SEB adds its header to HTTP requests but not to a WebSocket handshake, so the candidate's live line is checked
+    /// when it is negotiated (a plain POST); the transport then connects with that negotiation's secret <c>id</c>.
+    /// </summary>
+    public static async Task GuardNegotiateAsync(HttpContext context, Func<Task> next)
+    {
+        if (context.Request.Path.StartsWithSegments(CandidateRoomHub.Path + "/negotiate")
+            && await context.AuthenticateAsync(CandidateAuthDefaults.Scheme) is { Succeeded: true } auth
+            && !await PassesAsync(context.RequestServices.GetRequiredService<ExamPrepDbContext>(), context.RequestServices.GetRequiredService<IMemoryCache>(),
+                context.Request, auth.Principal.GetExamId()))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
+        await next();
     }
 
     /// <summary>The InvalidSebKey warning, while the candidate has a running attempt.</summary>
