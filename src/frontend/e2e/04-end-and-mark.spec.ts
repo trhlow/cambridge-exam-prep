@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { candidate, candidateSignsIn, examName, invigilator, staffSignsIn, openSection } from './accounts'
-
-const examiner = { username: 'giamkhao', password: '19072005' }
+import { candidate, candidateSignsIn, examiner, examName, invigilator, openSection, staffSignsIn } from './accounts'
 
 test('the invigilator ends the section, it is marked automatically, and the examiner marks Writing to a final score', async ({ browser }) => {
   const candidateContext = await browser.newContext()

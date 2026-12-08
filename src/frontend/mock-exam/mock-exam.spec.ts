@@ -10,10 +10,10 @@ import path from 'node:path'
  * screenshots) go to setup/mock-exam/results/<date>/; make_minutes.py turns them into the Word minutes.
  */
 
-const admin = { username: 'hoanglong', password: '19072005' }
-const secondAdmin = { username: 'admin2', password: '19072005' }
-const invigilator = { username: 'giamthi', password: 'victory-invig' }
-const examiner = { username: 'giamkhao', password: '19072005' }
+const admin = { username: 'hoanglong', password: '123456' }
+const secondAdmin = { username: 'admin2', password: '123456' }
+const invigilator = { username: 'giamthi', password: '123456' }
+const examiner = { username: 'giamkhao', password: '123456' }
 
 const A2_PIN = '2468'
 const B1_PIN = '1357'

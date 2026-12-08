@@ -4,7 +4,7 @@
 // from stage.cjs. Run on a fresh e2e stack (down -v, then up; see CLAUDE.md), from the repository root:
 //   NODE_PATH=src/frontend/node_modules node thesis/doc/report-src/screenshots/shots.cjs thesis/doc/report-src/img
 // then restart that stack's api (the demo exams are made again) and run stage.cjs.
-const { chromium, expect } = require('@playwright/test')
+const { chromium, request, expect } = require('@playwright/test')
 const path = require('path')
 
 const BASE = process.env.BASE ?? 'http://localhost:8090'
@@ -34,11 +34,20 @@ async function staff(browser, username, password) {
 ;(async () => {
   const browser = await chromium.launch()
 
+  // The demo exams start without candidates: an administrator enters candidate 0001 at computer 1, as in the portal.
+  const api = await request.newContext({ baseURL: BASE })
+  await api.post('/api/staff/auth/login', { data: { username: 'hoanglong', password: '123456' } })
+  const examId = (await (await api.get('/api/staff/exams')).json()).find((e) => e.name === exam).id
+  await api.post(`/api/admin/exams/${examId}/candidates`, {
+    data: { candidates: [{ candidateNumber: '0001', firstName: 'Hoàng Long', lastName: 'Trần', seatNo: '1' }] },
+  })
+  const slip = (await (await api.get(`/api/staff/exams/${examId}/login-slips`)).json()).find((s) => s.candidateNumber === '0001')
+
   // Candidate: Reading & Writing, Part 1, first answer chosen.
   const screen = await (await browser.newContext(VIEW)).newPage()
   await screen.goto('/')
-  await screen.getByLabel('Username').fill('hoanglong')
-  await screen.getByLabel('Password').fill('19072005')
+  await screen.getByLabel('Username').fill(slip.username)
+  await screen.getByLabel('Password').fill(slip.password)
   await screen.getByRole('button', { name: 'Login' }).click()
   await screen.getByRole('button', { name: 'Next' }).click()
   await screen.getByLabel('PIN code').fill('4821')
@@ -56,7 +65,7 @@ async function staff(browser, username, password) {
   await shot(screen, 'ts-lam-bai.png')
 
   // Invigilator pauses the candidate: the candidate's paused screen.
-  const portal = await staff(browser, 'giamthi', 'victory-invig')
+  const portal = await staff(browser, 'giamthi', '123456')
   await portal.getByRole('link', { name: exam }).click()
   await portal.getByRole('link', { name: /Reading & Writing/ }).click()
   const row = portal.getByRole('row', { name: new RegExp(fullName) })
@@ -88,7 +97,7 @@ async function staff(browser, username, password) {
   await expect(row.getByText('Submitted')).toBeVisible()
 
   // Examiner: the scripts dealt to them.
-  const marking = await staff(browser, 'giamkhao', '19072005')
+  const marking = await staff(browser, 'giamkhao', '123456')
   const markLink = marking.getByRole('row', { name: new RegExp(exam) }).getByRole('link', { name: 'Mark Writing' }).first()
   await expect(async () => {
     await marking.reload()
@@ -99,7 +108,7 @@ async function staff(browser, username, password) {
   await shot(marking, 'gk-danh-sach-bai.png', { x: 0, y: 0, width: 1280, height: 400 })
 
   // Manager: papers list, PDF import box, a new blank paper.
-  const papers = await staff(browser, 'quantri', '19072005')
+  const papers = await staff(browser, 'quantri', '123456')
   await papers.getByRole('link', { name: 'Papers' }).click()
   await expect(papers.getByRole('button', { name: 'New blank paper' })).toBeVisible()
   await papers.waitForTimeout(800)

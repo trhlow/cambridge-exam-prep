@@ -2,10 +2,12 @@ import { defineConfig, devices } from '@playwright/test'
 
 /**
  * VE-31: end-to-end tests against the whole system in Docker (docker/docker-compose.e2e.yml, port 8090), never the
- * demo database. The tests share one exam, so they run one after another in file order.
+ * demo database. The tests share one exam, so they run one after another in file order; global-setup.ts enters the
+ * candidates first.
  */
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,

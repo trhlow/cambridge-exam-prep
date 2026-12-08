@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { b1Candidate, b1ExamName, candidateSignsIn, endSectionNow, invigilator, staffSignsIn, openSection } from './accounts'
-
-const examiner = { username: 'giamkhao', password: '19072005' }
+import { b1Candidate, b1ExamName, candidateSignsIn, endSectionNow, examiner, invigilator, openSection, staffSignsIn } from './accounts'
 
 /**
  * VE-38: a B1 Preliminary for Schools exam from start to finish — Reading, Writing (choose one of questions 2 and 3),

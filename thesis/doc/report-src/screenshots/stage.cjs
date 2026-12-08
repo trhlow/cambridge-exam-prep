@@ -30,8 +30,8 @@ async function client(path, body) {
 }
 
 ;(async () => {
-  const admin = await client('/api/staff/auth/login', { username: 'hoanglong', password: '19072005' })
-  const examiner = await client('/api/staff/auth/login', { username: 'giamkhao', password: '19072005' })
+  const admin = await client('/api/staff/auth/login', { username: 'hoanglong', password: '123456' })
+  const examiner = await client('/api/staff/auth/login', { username: 'giamkhao', password: '123456' })
   const exam = (await ok(await admin.get('/api/staff/exams'), 'exams')).find((e) => e.name === EXAM)
   const detail = await ok(await admin.get(`/api/staff/exams/${exam.id}`), 'exam')
   const rw = detail.sections.find((s) => s.title === 'Reading & Writing').id
@@ -39,6 +39,7 @@ async function client(path, body) {
 
   await ok(await admin.post(`/api/admin/exams/${exam.id}/candidates`, {
     data: { candidates: [
+      { candidateNumber: '0001', firstName: 'Hoàng Long', lastName: 'Trần', seatNo: '1' },
       { candidateNumber: '0002', firstName: 'Minh Anh', lastName: 'Nguyễn', seatNo: '2' },
       { candidateNumber: '0003', firstName: 'Gia Bảo', lastName: 'Lê', seatNo: '3' },
     ] },
@@ -52,7 +53,7 @@ async function client(path, body) {
   for (const p of people) {
     const slip = slips.find((s) => s.candidateNumber === p.number)
     p.id = slip.candidateId
-    p.api = await client('/api/candidate/auth/login', { username: slip.username, password: slip.username === 'hoanglong' ? '19072005' : slip.password })
+    p.api = await client('/api/candidate/auth/login', { username: slip.username, password: slip.password })
     await ok(await p.api.post('/api/candidate/auth/pin', { data: { pin: detail.sessionPin } }), 'pin')
   }
   const act = (section, body) => admin.post(`/api/staff/exams/${exam.id}/sections/${section}/actions`, { data: body }).then((r) => ok(r, body.action))
@@ -123,7 +124,7 @@ async function client(path, body) {
   const page = await (await browser.newContext({ baseURL: BASE, viewport: { width: 1366, height: 768 }, locale: 'en-GB', timezoneId: 'Asia/Ho_Chi_Minh' })).newPage()
   await page.goto('/staff')
   await page.getByLabel('Username').fill('hoanglong')
-  await page.getByLabel('Password').fill('19072005')
+  await page.getByLabel('Password').fill('123456')
   await page.getByRole('button', { name: 'Sign in' }).click()
   await expect(page.getByRole('navigation', { name: 'Staff portal' })).toBeVisible()
   await page.goto(`/staff/exams/${exam.id}/log`)

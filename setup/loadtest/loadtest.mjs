@@ -20,8 +20,8 @@ const options = parseArgs(process.argv.slice(2), {
   candidates: '100',
   minutes: '5',
   ramp: '30',
-  admin: 'hoanglong:19072005',
-  invigilator: 'giamthi:victory-invig',
+  admin: 'hoanglong:123456',
+  invigilator: 'giamthi:123456',
   pausing: '10',
   out: 'results',
 })

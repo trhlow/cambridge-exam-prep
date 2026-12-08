@@ -1,15 +1,32 @@
 import { expect, type Page } from '@playwright/test'
 
-/** The demo accounts the Development stack creates (appsettings.Development.json, section Demo). */
-export const candidate = { username: 'hoanglong', password: '19072005', pin: '4821', fullName: 'Hoàng Long Trần' }
-export const admin = { username: 'hoanglong', password: '19072005' }
-export const secondAdmin = { username: 'admin2', password: '19072005' }
-export const manager = { username: 'quantri', password: '19072005' }
-export const invigilator = { username: 'giamthi', password: 'victory-invig' }
+/** The demo staff accounts the Development stack creates (appsettings.Development.json, section Demo). */
+export const admin = { username: 'hoanglong', password: '123456' }
+export const secondAdmin = { username: 'admin2', password: '123456' }
+export const manager = { username: 'quantri', password: '123456' }
+export const invigilator = { username: 'giamthi', password: '123456' }
+export const examiner = { username: 'giamkhao', password: '123456' }
 export const examName = 'Victory demo – A2 Key for Schools'
 /** VE-38: the B1 demo exam (Reading, Writing, Listening), each section a mix of the self-written B1 sample with itself. */
-export const b1Candidate = { ...candidate, username: 'hoanglongb1' }
 export const b1ExamName = 'Victory demo – B1 Preliminary for Schools'
+
+/** Candidate 0001 of a demo exam, entered by global-setup.ts with a random password from the login slip. */
+function enteredCandidate(exam: 'a2' | 'b1') {
+  const login = () => JSON.parse(process.env.E2E_CANDIDATES ?? '{}')[exam] as { username: string; password: string }
+  return {
+    get username() {
+      return login().username
+    },
+    get password() {
+      return login().password
+    },
+    pin: '4821',
+    fullName: 'Hoàng Long Trần',
+  }
+}
+
+export const candidate = enteredCandidate('a2')
+export const b1Candidate = enteredCandidate('b1')
 
 /**
  * The candidate steps of the Cambridge exam day booklet: Login, Next, PIN, "Unlock and Select", Next, then the
