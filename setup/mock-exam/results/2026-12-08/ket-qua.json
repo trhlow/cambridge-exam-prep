@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-08T05:05:24.717Z",
-  "savedAt": "2026-12-08T05:48:22.290Z",
+  "startedAt": "2026-12-08T09:35:40.019Z",
+  "savedAt": "2026-12-08T10:18:38.219Z",
   "situations": [
     {
       "no": 1,
@@ -55,7 +55,7 @@
       "passed": true,
       "notes": [
         "Sau F5 vẫn ở Part 3 của Reading & Writing",
-        "Còn đáp án câu 1 và highlight; đồng hồ lệch 1 s so với thời gian đã trôi"
+        "Còn đáp án câu 1 và highlight; đồng hồ lệch 0 s so với thời gian đã trôi"
       ],
       "screenshots": [
         "05-sau-khi-tai-lai.png"
@@ -66,9 +66,9 @@
       "title": "Tạm dừng một thí sinh, cả phòng; cho làm tiếp",
       "passed": true,
       "notes": [
-        "Dừng 1 thí sinh: màn hình dừng sau 177 ms",
-        "Trong 10 s dừng đồng hồ đứng yên (3588 s), sau khi cho làm tiếp còn 3589 s",
-        "Dừng cả phòng: 6/6 màn hình dừng sau tối đa 190 ms; Khoa Hồ (chưa vào thi) được báo bỏ qua"
+        "Dừng 1 thí sinh: màn hình dừng sau 155 ms",
+        "Trong 10 s dừng đồng hồ đứng yên (3589 s), sau khi cho làm tiếp còn 3589 s",
+        "Dừng cả phòng: 6/6 màn hình dừng sau tối đa 420 ms; Khoa Hồ (chưa vào thi) được báo bỏ qua"
       ],
       "screenshots": [
         "06-thi-sinh-bi-dung.png",
@@ -80,7 +80,7 @@
       "title": "Thông báo cho cả phòng và cho một thí sinh",
       "passed": true,
       "notes": [
-        "Thông báo cả phòng đến 6/6 màn hình sau tối đa 157 ms",
+        "Thông báo cả phòng đến 6/6 màn hình sau tối đa 185 ms",
         "Thông báo riêng chỉ đến Thị Hoa Lê; thí sinh khác chỉ thấy thông báo chung trong chuông"
       ],
       "screenshots": [
@@ -119,7 +119,7 @@
       "title": "Cộng giờ bù sự cố; Edit end time (End in)",
       "passed": true,
       "notes": [
-        "An Nguyễn +5 phút: thời gian còn lại tăng 300 s, màn hình thí sinh cập nhật",
+        "An Nguyễn +5 phút: thời gian còn lại tăng 299 s, màn hình thí sinh cập nhật",
         "Dung Võ End in 2 phút: còn 120 s, màn hình thí sinh đếm phút và giây (dưới 5 phút)",
         "Hết 2 phút Dung Võ tự nộp (TimeExpired), màn hình báo kết thúc"
       ],
@@ -134,7 +134,7 @@
       "notes": [
         "Sang Listening, thông báo đã đọc ở Reading & Writing không bật lại",
         "Màn hình thí sinh báo \"The invigilator has moved the recording back.\" và phát lại từ chỗ mới",
-        "Vị trí audio 75 s → 16 s (lùi 59 s); hộp cộng giờ mở sẵn 1 phút, cộng xong 60 s"
+        "Vị trí audio 75 s → 15 s (lùi 60 s); hộp cộng giờ mở sẵn 1 phút, cộng xong 60 s"
       ],
       "screenshots": [
         "11-tua-xong-mo-cong-gio.png",
@@ -157,7 +157,7 @@
       "title": "End now cho một thí sinh",
       "passed": true,
       "notes": [
-        "Hai lần bấm; màn hình thí sinh kết thúc sau 146 ms",
+        "Hai lần bấm; màn hình thí sinh kết thúc sau 160 ms",
         "Trạng thái Submitted, \"Ended by invigilator\"; mọi thao tác đổi giờ bị khoá nên không hoàn tác được"
       ],
       "screenshots": [
@@ -180,7 +180,7 @@
       "title": "Giám khảo chấm Writing ẩn danh, admin xem kết quả, xuất CSV",
       "passed": true,
       "notes": [
-        "An Nguyễn (bài mã 8GEBZU, giám khảo không thấy tên): chấm tự động 6 (đúng 6 câu Part 1 đã trả lời theo đáp án) + Writing 7 = 13/60, trạng thái Final",
+        "An Nguyễn (bài mã 4BEAHA, giám khảo không thấy tên): chấm tự động 6 (đúng 6 câu Part 1 đã trả lời theo đáp án) + Writing 7 = 13/60, trạng thái Final",
         "Admin nhập Speaking 30/45 cho An Nguyễn: thang Cambridge R < · W < · L < · S 124",
         "CSV có BOM UTF-8 (Excel đọc đúng tiếng Việt), đủ 6 thí sinh, điểm Reading & Writing và Listening, các cột thang Cambridge"
       ],
@@ -215,52 +215,52 @@
     }
   ],
   "log": [
-    "12:05:24 Kết quả ghi vào C:\\Users\\Hlow\\AppData\\Local\\Temp/mock-08-12",
-    "12:05:29 Kỳ thi A2 #3, phần thi {\"Reading & Writing\":6,\"Listening\":7}",
-    "12:05:33 Kỳ thi B1 #4, phần thi {\"Reading\":8,\"Writing\":9,\"Listening\":10}",
-    "12:05:34 #1 Thí sinh đăng nhập bằng phiếu và mã PIN",
-    "12:05:38 #1 Đạt — 6 thí sinh đăng nhập bằng tên và mật khẩu in trên phiếu; sau PIN vào màn hình chọn phần thi, Listening bị khoá (thí sinh 0101 nhập PIN ở tình huống 2)",
-    "12:05:38 #2 Nhập sai mã PIN",
-    "12:05:38 #2 Đạt — Sai PIN: \"Incorrect PIN.\"; 3 lần sai đều bị từ chối, lần đúng vào được",
-    "12:05:39 #3 Bắt đầu trước khi giám thị Announce start (cảnh báo StartedEarly)",
-    "12:05:42 #3 Đạt — Chỉ Bình Trần (bắt đầu trước) có cảnh báo; 5 thí sinh bắt đầu sau không có",
-    "12:05:42 #4 Làm bài, ghi chú/highlight, đổi cỡ chữ và độ tương phản",
-    "12:05:43 #4 Đạt — Câu 1 lưu ngay (PUT 204), biểu tượng kết nối \"Connected\"; Highlight một đoạn ở Part 3 (1 vùng tô); Đổi độ tương phản \"White on black\" và cỡ chữ \"Large\" có hiệu lực ngay, được lưu lên máy chủ",
-    "12:05:43 #5 Tải lại trang giữa giờ",
-    "12:05:44 #5 Đạt — Sau F5 vẫn ở Part 3 của Reading & Writing; Còn đáp án câu 1 và highlight; đồng hồ lệch 1 s so với thời gian đã trôi",
-    "12:05:51 0101 và 0102 đã viết câu 31, 32; 0101 trả lời đúng Part 1 (câu 1–6)",
-    "12:05:51 #6 Tạm dừng một thí sinh, cả phòng; cho làm tiếp",
-    "12:06:03 #6 Đạt — Dừng 1 thí sinh: màn hình dừng sau 177 ms; Trong 10 s dừng đồng hồ đứng yên (3588 s), sau khi cho làm tiếp còn 3589 s; Dừng cả phòng: 6/6 màn hình dừng sau tối đa 190 ms; Khoa Hồ (chưa vào thi) được báo bỏ qua",
-    "12:06:03 #7 Thông báo cho cả phòng và cho một thí sinh",
-    "12:06:10 #7 Đạt — Thông báo cả phòng đến 6/6 màn hình sau tối đa 157 ms; Thông báo riêng chỉ đến Thị Hoa Lê; thí sinh khác chỉ thấy thông báo chung trong chuông",
-    "12:06:10 #8 Mất mạng 1 phút rồi vào lại; cộng giờ bù",
-    "12:07:13 #8 Đạt — Trang giám thị báo Offline sau 10 s, có cảnh báo ConnectionLost; Mất mạng 62 s: đồng hồ vẫn chạy (62 s), đáp án chọn lúc mất mạng được lưu khi có mạng lại; Giám thị cộng 1 phút giờ bù",
-    "12:07:13 #9 Chuyển sang máy khác",
-    "12:07:16 #9 Đạt — Máy cũ tự về màn hình đăng nhập; Máy mới tiếp tục cùng lượt làm bài, còn đáp án câu 1; Máy mới không hiện lại thông báo chung đã đọc ở máy cũ (chuông không báo tin mới)",
-    "12:07:16 #10 Cộng giờ bù sự cố; Edit end time (End in)",
-    "12:09:25 #10 Đạt — An Nguyễn +5 phút: thời gian còn lại tăng 300 s, màn hình thí sinh cập nhật; Dung Võ End in 2 phút: còn 120 s, màn hình thí sinh đếm phút và giây (dưới 5 phút); Hết 2 phút Dung Võ tự nộp (TimeExpired), màn hình báo kết thúc",
-    "12:09:25 #13 End now cho một thí sinh",
-    "12:09:26 #13 Đạt — Hai lần bấm; màn hình thí sinh kết thúc sau 146 ms; Trạng thái Submitted, \"Ended by invigilator\"; mọi thao tác đổi giờ bị khoá nên không hoàn tác được",
-    "12:10:35 Reading & Writing kết thúc cho cả phòng",
-    "12:10:36 Cả phòng bắt đầu Listening",
-    "12:10:37 #11 Listening: tua lại 1 phút và cộng 1 phút",
-    "12:11:52 #11 Đạt — Sang Listening, thông báo đã đọc ở Reading & Writing không bật lại; Màn hình thí sinh báo \"The invigilator has moved the recording back.\" và phát lại từ chỗ mới; Vị trí audio 75 s → 16 s (lùi 59 s); hộp cộng giờ mở sẵn 1 phút, cộng xong 60 s",
-    "12:11:52 Chi Phạm: máy tắt hẳn giữa Listening",
-    "12:11:52 #12 B1 Writing Part 2: chọn một trong hai câu",
-    "12:12:00 #12 Đạt — Chọn Yes câu 2: \"1 of 1 question selected\"; câu 3 không còn chọn Yes được; gọi thẳng API chọn thêm câu 3 bị từ chối 409",
-    "12:12:00 #16 Yêu cầu xoá thí sinh và admin khác duyệt",
-    "12:12:02 #16 Đạt — Admin 1 yêu cầu xoá Khoa Hồ: thí sinh chưa bị xoá, yêu cầu chờ duyệt; Người yêu cầu không có nút Approve cho yêu cầu của mình; admin2 duyệt: thí sinh bị xoá, nhật ký ghi Approved và người duyệt",
-    "12:12:02 #14 Hết giờ tự nộp (cả thí sinh thêm 25 % giờ, máy offline)",
-    "12:40:46 Bình Trần nộp bài (TimeExpired)",
-    "12:40:46 Chi Phạm nộp bài (TimeExpired)",
-    "12:40:46 Dung Võ nộp bài (TimeExpired)",
-    "12:40:46 Giang Đỗ nộp bài (TimeExpired)",
-    "12:41:41 An Nguyễn nộp bài (TimeExpired)",
-    "12:48:13 Thị Hoa Lê nộp bài (TimeExpired)",
-    "12:48:18 #14 Đạt — Cả 6 tự nộp (TimeExpired) trong vòng 15 s sau giờ kết thúc; thường 30.0 phút, An Nguyễn (+1 phút bù) 31.0 phút, Thị Hoa Lê (25 %) 37.5 phút, Chi Phạm (máy tắt) 30.0 phút",
-    "12:48:18 #15 Giám khảo chấm Writing ẩn danh, admin xem kết quả, xuất CSV",
-    "12:48:21 #15 Đạt — An Nguyễn (bài mã 8GEBZU, giám khảo không thấy tên): chấm tự động 6 (đúng 6 câu Part 1 đã trả lời theo đáp án) + Writing 7 = 13/60, trạng thái Final; Admin nhập Speaking 30/45 cho An Nguyễn: thang Cambridge R < · W < · L < · S 124; CSV có BOM UTF-8 (Excel đọc đúng tiếng Việt), đủ 6 thí sinh, điểm Reading & Writing và Listening, các cột thang Cambridge",
-    "12:48:21 #17 Giám thị xem nhật ký thao tác của buổi thi, tải CSV",
-    "12:48:22 #17 Đạt — Nhật ký 27 dòng (Announce start, tạm dừng, làm tiếp, cộng giờ, thông báo, End in, End now, tua Listening…), CSV 27 dòng kèm tiêu đề"
+    "16:35:40 Kết quả ghi vào C:\\Users\\Hlow\\AppData\\Local\\Temp/mock-08-12b",
+    "16:35:44 Kỳ thi A2 #3, phần thi {\"Reading & Writing\":6,\"Listening\":7}",
+    "16:35:48 Kỳ thi B1 #4, phần thi {\"Reading\":8,\"Writing\":9,\"Listening\":10}",
+    "16:35:49 #1 Thí sinh đăng nhập bằng phiếu và mã PIN",
+    "16:35:52 #1 Đạt — 6 thí sinh đăng nhập bằng tên và mật khẩu in trên phiếu; sau PIN vào màn hình chọn phần thi, Listening bị khoá (thí sinh 0101 nhập PIN ở tình huống 2)",
+    "16:35:52 #2 Nhập sai mã PIN",
+    "16:35:53 #2 Đạt — Sai PIN: \"Incorrect PIN.\"; 3 lần sai đều bị từ chối, lần đúng vào được",
+    "16:35:54 #3 Bắt đầu trước khi giám thị Announce start (cảnh báo StartedEarly)",
+    "16:35:56 #3 Đạt — Chỉ Bình Trần (bắt đầu trước) có cảnh báo; 5 thí sinh bắt đầu sau không có",
+    "16:35:56 #4 Làm bài, ghi chú/highlight, đổi cỡ chữ và độ tương phản",
+    "16:35:58 #4 Đạt — Câu 1 lưu ngay (PUT 204), biểu tượng kết nối \"Connected\"; Highlight một đoạn ở Part 3 (1 vùng tô); Đổi độ tương phản \"White on black\" và cỡ chữ \"Large\" có hiệu lực ngay, được lưu lên máy chủ",
+    "16:35:58 #5 Tải lại trang giữa giờ",
+    "16:35:58 #5 Đạt — Sau F5 vẫn ở Part 3 của Reading & Writing; Còn đáp án câu 1 và highlight; đồng hồ lệch 0 s so với thời gian đã trôi",
+    "16:36:05 0101 và 0102 đã viết câu 31, 32; 0101 trả lời đúng Part 1 (câu 1–6)",
+    "16:36:05 #6 Tạm dừng một thí sinh, cả phòng; cho làm tiếp",
+    "16:36:18 #6 Đạt — Dừng 1 thí sinh: màn hình dừng sau 155 ms; Trong 10 s dừng đồng hồ đứng yên (3589 s), sau khi cho làm tiếp còn 3589 s; Dừng cả phòng: 6/6 màn hình dừng sau tối đa 420 ms; Khoa Hồ (chưa vào thi) được báo bỏ qua",
+    "16:36:18 #7 Thông báo cho cả phòng và cho một thí sinh",
+    "16:36:25 #7 Đạt — Thông báo cả phòng đến 6/6 màn hình sau tối đa 185 ms; Thông báo riêng chỉ đến Thị Hoa Lê; thí sinh khác chỉ thấy thông báo chung trong chuông",
+    "16:36:25 #8 Mất mạng 1 phút rồi vào lại; cộng giờ bù",
+    "16:37:27 #8 Đạt — Trang giám thị báo Offline sau 10 s, có cảnh báo ConnectionLost; Mất mạng 62 s: đồng hồ vẫn chạy (62 s), đáp án chọn lúc mất mạng được lưu khi có mạng lại; Giám thị cộng 1 phút giờ bù",
+    "16:37:27 #9 Chuyển sang máy khác",
+    "16:37:32 #9 Đạt — Máy cũ tự về màn hình đăng nhập; Máy mới tiếp tục cùng lượt làm bài, còn đáp án câu 1; Máy mới không hiện lại thông báo chung đã đọc ở máy cũ (chuông không báo tin mới)",
+    "16:37:32 #10 Cộng giờ bù sự cố; Edit end time (End in)",
+    "16:39:41 #10 Đạt — An Nguyễn +5 phút: thời gian còn lại tăng 299 s, màn hình thí sinh cập nhật; Dung Võ End in 2 phút: còn 120 s, màn hình thí sinh đếm phút và giây (dưới 5 phút); Hết 2 phút Dung Võ tự nộp (TimeExpired), màn hình báo kết thúc",
+    "16:39:41 #13 End now cho một thí sinh",
+    "16:39:42 #13 Đạt — Hai lần bấm; màn hình thí sinh kết thúc sau 160 ms; Trạng thái Submitted, \"Ended by invigilator\"; mọi thao tác đổi giờ bị khoá nên không hoàn tác được",
+    "16:40:51 Reading & Writing kết thúc cho cả phòng",
+    "16:40:52 Cả phòng bắt đầu Listening",
+    "16:40:53 #11 Listening: tua lại 1 phút và cộng 1 phút",
+    "16:42:07 #11 Đạt — Sang Listening, thông báo đã đọc ở Reading & Writing không bật lại; Màn hình thí sinh báo \"The invigilator has moved the recording back.\" và phát lại từ chỗ mới; Vị trí audio 75 s → 15 s (lùi 60 s); hộp cộng giờ mở sẵn 1 phút, cộng xong 60 s",
+    "16:42:07 Chi Phạm: máy tắt hẳn giữa Listening",
+    "16:42:07 #12 B1 Writing Part 2: chọn một trong hai câu",
+    "16:42:15 #12 Đạt — Chọn Yes câu 2: \"1 of 1 question selected\"; câu 3 không còn chọn Yes được; gọi thẳng API chọn thêm câu 3 bị từ chối 409",
+    "16:42:15 #16 Yêu cầu xoá thí sinh và admin khác duyệt",
+    "16:42:18 #16 Đạt — Admin 1 yêu cầu xoá Khoa Hồ: thí sinh chưa bị xoá, yêu cầu chờ duyệt; Người yêu cầu không có nút Approve cho yêu cầu của mình; admin2 duyệt: thí sinh bị xoá, nhật ký ghi Approved và người duyệt",
+    "16:42:18 #14 Hết giờ tự nộp (cả thí sinh thêm 25 % giờ, máy offline)",
+    "17:11:02 Bình Trần nộp bài (TimeExpired)",
+    "17:11:02 Chi Phạm nộp bài (TimeExpired)",
+    "17:11:02 Dung Võ nộp bài (TimeExpired)",
+    "17:11:02 Giang Đỗ nộp bài (TimeExpired)",
+    "17:12:02 An Nguyễn nộp bài (TimeExpired)",
+    "17:18:29 Thị Hoa Lê nộp bài (TimeExpired)",
+    "17:18:34 #14 Đạt — Cả 6 tự nộp (TimeExpired) trong vòng 15 s sau giờ kết thúc; thường 30.0 phút, An Nguyễn (+1 phút bù) 31.0 phút, Thị Hoa Lê (25 %) 37.5 phút, Chi Phạm (máy tắt) 30.0 phút",
+    "17:18:34 #15 Giám khảo chấm Writing ẩn danh, admin xem kết quả, xuất CSV",
+    "17:18:37 #15 Đạt — An Nguyễn (bài mã 4BEAHA, giám khảo không thấy tên): chấm tự động 6 (đúng 6 câu Part 1 đã trả lời theo đáp án) + Writing 7 = 13/60, trạng thái Final; Admin nhập Speaking 30/45 cho An Nguyễn: thang Cambridge R < · W < · L < · S 124; CSV có BOM UTF-8 (Excel đọc đúng tiếng Việt), đủ 6 thí sinh, điểm Reading & Writing và Listening, các cột thang Cambridge",
+    "17:18:37 #17 Giám thị xem nhật ký thao tác của buổi thi, tải CSV",
+    "17:18:38 #17 Đạt — Nhật ký 27 dòng (Announce start, tạm dừng, làm tiếp, cộng giờ, thông báo, End in, End now, tua Listening…), CSV 27 dòng kèm tiêu đề"
   ]
 }

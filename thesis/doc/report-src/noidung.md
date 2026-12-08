@@ -924,14 +924,12 @@ Bản thi thật|Đặt tài khoản quản trị viên đầu tiên trong docke
 Kiểm tra|Mở trang /health; kết quả Healthy nghĩa là máy chủ và cơ sở dữ liệu đều đang chạy
 Safe Exam Browser|Tạo tệp .seb bằng SEB Config Tool (Start URL là địa chỉ máy chủ, bật gửi khóa trong tiêu đề HTTP), chép Config Key vào kỳ thi, tắt phần mềm điều khiển từ xa trên máy thí sinh
 |end|
-Bản demo tạo sẵn hai kỳ thi demo và các tài khoản trong Bảng PL.3. Các mật khẩu này công khai trong tệp README của kho mã nguồn, chỉ dùng cho bản demo và không bao giờ được dùng cho kỳ thi thật.
-|table| Tài khoản của bản demo | 4.4,2.4,3.3,6.4
+Bản demo tạo sẵn hai kỳ thi demo (mã PIN 4821) và năm tài khoản nhân viên trong Bảng PL.3. Các mật khẩu này công khai trong tệp README của kho mã nguồn, chỉ dùng cho bản demo và không bao giờ được dùng cho kỳ thi thật; mỗi lần máy chủ khởi động, các tài khoản này được đặt lại đúng mật khẩu trong bảng. Kỳ thi demo chưa có thí sinh: quản trị viên theo mảng thêm thí sinh rồi in phiếu đăng nhập, trên đó có mật khẩu ngẫu nhiên của từng người.
+|table| Tài khoản của bản demo | 5.2,2.4,3.5,5.4
 Vai trò|Địa chỉ|Tên đăng nhập|Mật khẩu
-Quản trị viên|/staff|hoanglong|19072005
-Quản trị viên thứ hai|/staff|admin2|19072005
-Quản trị viên theo mảng (bốn mảng)|/staff|quantri|19072005
-Giám khảo|/staff|giamkhao|19072005
-Giám thị|/staff|giamthi|victory-invig
-Thí sinh A2|/|hoanglong|19072005, mã PIN 4821
-Thí sinh B1|/|hoanglongb1|19072005, mã PIN 4821
+Quản trị viên|/staff|hoanglong|123456
+Quản trị viên thứ hai|/staff|admin2|123456
+Quản trị viên theo mảng (bốn mảng)|/staff|quantri|123456
+Giám khảo|/staff|giamkhao|123456
+Giám thị|/staff|giamthi|123456
 |end|

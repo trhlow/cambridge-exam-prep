@@ -1,5 +1,5 @@
 {
-  "time": "12 giờ 05 – 12 giờ 48, ngày 08/12/2026 (chạy lại sau khi đổi logo của trung tâm và chuyển kiểm tra SEB của kênh thời gian thực sang yêu cầu mở kênh)",
+  "time": "16 giờ 35 – 17 giờ 18, ngày 08/12/2026 (chạy lại sau khi đổi logo của trung tâm, chuyển kiểm tra SEB của kênh thời gian thực sang yêu cầu mở kênh, và đổi tài khoản demo: mật khẩu mới, tên không còn chữ Demo, kỳ thi demo không tạo sẵn thí sinh)",
   "place": "Máy phát triển của sinh viên; hệ thống chạy bằng Docker (stack thử nghiệm riêng, cổng 8090, CSDL trống)",
   "exams": "Thi thử A2 2026-12-08 (A2 Key for Schools: Reading & Writing 60 phút, Listening 30 phút) và Thi thử B1 2026-12-08 (B1 Preliminary for Schools, đề trộn 4 mã theo vị trí máy)",
   "participants": [
@@ -41,9 +41,9 @@
   ],
   "errors": [],
   "remarks": [
-    "Buổi thi thử chạy lại đúng kịch bản KICH_BAN_THI_THU.md bằng trình duyệt tự động, mỗi người một trình duyệt riêng, sau hai thay đổi ngày 07–08/12: logo riêng của Victory thay hình huy hiệu vẽ, và máy chủ kiểm tra khóa Safe Exam Browser của kênh thời gian thực ở yêu cầu mở kênh (negotiate).",
+    "Buổi thi thử chạy lại đúng kịch bản KICH_BAN_THI_THU.md bằng trình duyệt tự động, mỗi người một trình duyệt riêng, sau các thay đổi ngày 07–08/12: logo riêng của Victory thay hình huy hiệu vẽ; máy chủ kiểm tra khóa Safe Exam Browser của kênh thời gian thực ở yêu cầu mở kênh (negotiate); tài khoản nhân viên demo có mật khẩu mới và tên không còn chữ Demo.",
     "Kết quả 17/17 tình huống đạt. Listening chạy hết 30 phút thật, thí sinh thêm 25 % giờ chạy 37,5 phút.",
-    "Số đo: lệnh tạm dừng một thí sinh đến màn hình sau 177 ms, tạm dừng cả phòng đến 6/6 màn hình tối đa 190 ms, thông báo cả phòng tối đa 157 ms, End now 146 ms; cả 6 thí sinh tự nộp trong 15 giây sau giờ kết thúc, kể cả máy đã tắt.",
+    "Số đo: lệnh tạm dừng một thí sinh đến màn hình sau 155 ms, tạm dừng cả phòng đến 6/6 màn hình tối đa 420 ms, thông báo cả phòng tối đa 185 ms, End now 160 ms; cả 6 thí sinh tự nộp trong 15 giây sau giờ kết thúc, kể cả máy đã tắt.",
     "Ảnh chụp của lần chạy này được dùng cho chương 4 của báo cáo."
   ],
   "figures": [
