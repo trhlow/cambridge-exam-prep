@@ -8,6 +8,8 @@ Các test tự động chỉ giả lập header mà SEB gửi (`X-SafeExamBrowse
 2. Tạo một kỳ thi thử có một thí sinh và gắn đề A2 (Reading & Writing + Listening). Không dùng kỳ thi thật.
 3. Tạo tệp `.seb` theo `setup/INSTALL.md` (mục *Khoá máy thí sinh bằng Safe Exam Browser*), rồi chép Config Key vào ô *SEB Config Key* của kỳ thi thử. Trang kỳ thi phải hiện "Safe Exam Browser: required".
 4. Ghi lại phiên bản Windows, phiên bản SEB (*About* trong SEB) và địa chỉ Start URL.
+5. Tắt mọi phần mềm điều khiển từ xa trên máy thí sinh (UltraViewer, TeamViewer, AnyDesk…). SEB cấm sẵn các phần mềm này và báo *SEB failed to start a new session* nếu chúng đang chạy. UltraViewer chạy thành dịch vụ nên SEB không tự tắt được: PowerShell quyền quản trị `Stop-Service UltraViewService`, thi xong `Start-Service UltraViewService`.
+6. SEB Config Tool không có lối tắt trong menu Start: chạy `C:\Program Files\SafeExamBrowser\Configuration\SEBConfigTool.exe`.
 
 ## Các bước
 
@@ -39,5 +41,16 @@ Các test tự động chỉ giả lập header mà SEB gửi (`X-SafeExamBrowse
 | Bước đạt / tổng | /15 |
 | Bước 7 (kênh trực tiếp) | 2 giây / 5 giây |
 | Ghi chú | |
+
+### Lần thử ngày 08/12/2026
+
+| Mục | Giá trị |
+|-----|---------|
+| Người thử | Trần Hoàng Long, trên laptop phát triển (bản demo Docker) |
+| Windows / SEB | Windows 11 Home 10.0.26300 / SEB 3.10.3 (x64), kiosk mode *None* để theo dõi được log |
+| Start URL | `http://localhost:8080` |
+| Bước đạt / tổng | 8/8 bước đã thử (1, 2, 3, 5, 6, 7, 8, 9), thêm đăng nhập lại vào đúng bài sau khi SEB bị đóng; chưa thử 4 và 10–15 (tua audio, phím tắt khi khoá máy, mật khẩu thoát, URL filter) |
+| Bước 7 (kênh trực tiếp) | Tức thì: Pause, Resume và End now tới máy thí sinh trong cùng giây (máy hỏi lại máy chủ ngay, ngoài nhịp 5 giây); `/hubs/candidate/negotiate` 200, WebSocket 101 |
+| Ghi chú | Chrome bị từ chối khi đăng nhập (403). Trong SEB mọi yêu cầu của thí sinh đều 200/204/206 (đề, ảnh, lưu bài, 6 tệp nghe), không có cảnh báo *Not in Safe Exam Browser*; hai cảnh báo *ConnectionLost* là do SEB bị đóng giữa buổi, đúng như phải báo. SEB chặn cả công cụ chụp màn hình (ảnh chụp chỉ thấy desktop phía sau). Lần đầu SEB không mở được vì UltraViewer đang chạy (xem Chuẩn bị, mục 5). |
 
 Bước 5, 6 hoặc 9 không đạt nghĩa là không thể dùng SEB cho kỳ thi thật. Khi đó xoá Config Key của kỳ thi (thí sinh vào bằng trình duyệt thường, giám thị giám sát như phòng thi giấy) và báo lại phiên bản SEB.

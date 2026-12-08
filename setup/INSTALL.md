@@ -111,8 +111,9 @@ Kỳ thi Cambridge chạy trong trình duyệt khoá; ở đây dùng Safe Exam 
    - Bật *Use Browser & Config Keys (send in HTTP header)*.
    - Nên bật lọc địa chỉ (*Network → Filter*): luật **Block** cho `192.168.1.10:8080/staff*` đặt trước luật **Allow** cho `192.168.1.10:8080/*`, để thí sinh không mở được cổng nhân viên trong SEB.
 2. Lưu tệp `.seb`, chép **Config Key** (64 ký tự) mà Config Tool hiện ra vào ô *SEB Config Key* của kỳ thi. Từ đó máy chủ từ chối mọi yêu cầu của thí sinh không đến từ SEB với đúng tệp cấu hình này, kể cả ảnh, tệp nghe và kênh cập nhật trực tiếp (kênh này được kiểm tra ở yêu cầu mở kênh, vì SEB không gửi khoá khi nâng cấp lên WebSocket).
-3. Trước khi thí sinh vào phòng, mở tệp `.seb` trên từng máy để SEB vào thẳng trang đăng nhập (như hướng dẫn ngày thi của Cambridge: mở trình duyệt khoá và để sẵn trang đăng nhập trên mọi máy).
-4. Trước kỳ thi thật đầu tiên, chạy kịch bản `setup/KIEM_THU_SEB.md` trên một máy của phòng.
+3. Tắt UltraViewer, TeamViewer, AnyDesk… trên máy thí sinh: SEB không khởi động khi các phần mềm điều khiển từ xa này đang chạy (UltraViewer là một dịch vụ: `Stop-Service UltraViewService` với quyền quản trị). Config Tool nằm ở `C:\Program Files\SafeExamBrowser\Configuration\SEBConfigTool.exe` (không có lối tắt trong menu Start).
+4. Trước khi thí sinh vào phòng, mở tệp `.seb` trên từng máy để SEB vào thẳng trang đăng nhập (như hướng dẫn ngày thi của Cambridge: mở trình duyệt khoá và để sẵn trang đăng nhập trên mọi máy).
+5. Trước kỳ thi thật đầu tiên, chạy kịch bản `setup/KIEM_THU_SEB.md` trên một máy của phòng.
 
 ## 7. Hằng ngày
 
