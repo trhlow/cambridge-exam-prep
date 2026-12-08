@@ -38,16 +38,12 @@ public sealed record DemoOptions
     public int? SeatsPerRow { get; init; }
 
     public string ExamName { get; init; } = string.Empty;
-    public string CandidateUsername { get; init; } = string.Empty;
-    public string CandidatePassword { get; init; } = string.Empty;
-    public string CandidateFirstName { get; init; } = "An";
-    public string CandidateLastName { get; init; } = "Nguyen";
-    public DateOnly? CandidateDateOfBirth { get; init; }
     public string SessionPin { get; init; } = string.Empty;
 
     /// <summary>
-    /// Optional administrator created (if missing) for the demo, so a fresh machine has a known admin login.
-    /// Unlike Bootstrap:AdminPassword it has no minimum length: it is a development-only, report-friendly account.
+    /// Optional administrator for the demo, so a fresh machine has a known admin login. Every demo staff account is
+    /// created if missing and otherwise given its configured password and name again on each start. Unlike
+    /// Bootstrap:AdminPassword it has no minimum length: it is a development-only account whose password is public.
     /// </summary>
     public string? AdminUsername { get; init; }
     public string? AdminPassword { get; init; }
@@ -113,15 +109,11 @@ public sealed record DemoSectionSource
     };
 }
 
-/// <summary>
-/// The B1 demo exam: Reading, Writing and Listening, with its own candidate (a candidate belongs to one session) and
-/// the demo PIN, password, invigilator and examiner of the A2 exam.
-/// </summary>
+/// <summary>The B1 demo exam: Reading, Writing and Listening, with the demo PIN, invigilator and examiner of the A2 exam.</summary>
 public sealed record DemoB1Options
 {
     public bool Enabled { get; init; }
     public string ExamName { get; init; } = string.Empty;
-    public string CandidateUsername { get; init; } = string.Empty;
     public DemoSectionSource Reading { get; init; } = new();
     public DemoSectionSource Writing { get; init; } = new();
     public DemoSectionSource Listening { get; init; } = new();
@@ -129,7 +121,8 @@ public sealed record DemoB1Options
 
 /// <summary>
 /// Development only: imports the sample papers and opens an A2 Key for Schools exam (and, when enabled, a B1
-/// Preliminary for Schools exam) with one candidate each, so every screen can be tried at once. Runs once per exam name.
+/// Preliminary for Schools exam) without candidates: a manager of candidates adds them in the staff portal, which
+/// prints each one's random password on the login slip. Runs once per exam name.
 /// </summary>
 public static class DemoSeeder
 {
@@ -152,12 +145,14 @@ public static class DemoSeeder
         // starts anyway. The unit of work is one exam, so a broken A2 paper does not stop the B1 exam.
         await TryAsync("the demo staff accounts", db, logger, async () =>
         {
-            await EnsureStaffAsync(provider, db, options.AdminUsername, options.AdminPassword, "Demo Administrator", UserRole.Admin, cancellationToken);
-            await EnsureStaffAsync(provider, db, options.SecondAdminUsername, options.SecondAdminPassword, "Demo Administrator 2", UserRole.Admin, cancellationToken);
-            await EnsureStaffAsync(provider, db, options.ManagerUsername, options.ManagerPassword, "Demo Manager", UserRole.Manager, cancellationToken, Enum.GetValues<ManagerArea>());
+            await EnsureStaffAsync(provider, db, options.AdminUsername, options.AdminPassword, "Administrator", UserRole.Admin, cancellationToken);
+            await EnsureStaffAsync(provider, db, options.SecondAdminUsername, options.SecondAdminPassword, "Administrator 2", UserRole.Admin, cancellationToken);
+            await EnsureStaffAsync(provider, db, options.ManagerUsername, options.ManagerPassword, "Manager", UserRole.Manager, cancellationToken, Enum.GetValues<ManagerArea>());
+            await EnsureStaffAsync(provider, db, options.InvigilatorUsername, options.InvigilatorPassword, "Invigilator", UserRole.Invigilator, cancellationToken);
+            await EnsureStaffAsync(provider, db, options.ExaminerUsername, options.ExaminerPassword, "Examiner", UserRole.Examiner, cancellationToken);
         });
 
-        await TryAsync(options.ExamName, db, logger, () => SeedExamAsync(provider, db, options, options.ExamName, options.CandidateUsername,
+        await TryAsync(options.ExamName, db, logger, () => SeedExamAsync(provider, db, options, options.ExamName,
         [
             new("a2-key-fs-reading-writing", "Reading & Writing", new() { Folder = options.ReadingWritingFolder, SecondFolder = options.SecondReadingWritingFolder }),
             new("a2-key-fs-listening", "Listening", new() { Folder = options.ListeningFolder, SecondFolder = options.SecondListeningFolder }),
@@ -165,7 +160,7 @@ public static class DemoSeeder
 
         if (options.B1.Enabled)
         {
-            await TryAsync(options.B1.ExamName, db, logger, () => SeedExamAsync(provider, db, options, options.B1.ExamName, options.B1.CandidateUsername,
+            await TryAsync(options.B1.ExamName, db, logger, () => SeedExamAsync(provider, db, options, options.B1.ExamName,
             [
                 new("b1-pfs-reading", "Reading", options.B1.Reading),
                 new("b1-pfs-writing", "Writing", options.B1.Writing),
@@ -188,19 +183,17 @@ public static class DemoSeeder
         }
     }
 
-    /// <summary>One demo exam: its sections in order (each one paper, or the mix of two by seat) and one candidate.</summary>
+    /// <summary>One demo exam: its sections in order (each one paper, or the mix of two by seat), without candidates.</summary>
     private static async Task SeedExamAsync(
-        IServiceProvider provider, ExamPrepDbContext db, DemoOptions options, string examName, string candidateUsername,
+        IServiceProvider provider, ExamPrepDbContext db, DemoOptions options, string examName,
         IReadOnlyList<SectionPlan> plans, ILogger logger, CancellationToken cancellationToken)
     {
         if (options.ResetOnStart)
         {
-            await DeleteDemoExamAsync(db, examName, candidateUsername, logger, cancellationToken);
+            await DeleteDemoExamAsync(db, examName, logger, cancellationToken);
         }
 
-        // Found by name or by the demo candidate: a renamed demo exam still holds the candidate's username, and making a
-        // second one would fail on it (Review B12).
-        if (await db.Exams.AnyAsync(e => e.Name == examName || e.Candidates.Any(c => c.Username == candidateUsername), cancellationToken))
+        if (await db.Exams.AnyAsync(e => e.Name == examName, cancellationToken))
         {
             return;
         }
@@ -243,17 +236,8 @@ public static class DemoSeeder
             sections.Add(await SectionAsync(mixer, templates[first.SectionTemplateId], first, second, authorId, cancellationToken));
         }
 
-        var candidate = CreateCandidate(provider, options, candidateUsername);
-        // The exam opens Active, and an open exam seats every candidate at a computer number: 1…N in list order (final review 10).
-        List<Candidate> candidates = [candidate];
-        var seat = 0;
-        foreach (var entered in candidates.OrderBy(c => c.CandidateNumber, StringComparer.OrdinalIgnoreCase))
-        {
-            entered.SeatNo = (++seat).ToString(System.Globalization.CultureInfo.InvariantCulture);
-        }
-
-        var invigilatorId = await EnsureStaffAsync(provider, db, options.InvigilatorUsername, options.InvigilatorPassword, "Demo Invigilator", UserRole.Invigilator, cancellationToken);
-        var examinerId = await EnsureStaffAsync(provider, db, options.ExaminerUsername, options.ExaminerPassword, "Demo Examiner", UserRole.Examiner, cancellationToken);
+        var invigilatorId = await EnsureStaffAsync(provider, db, options.InvigilatorUsername, options.InvigilatorPassword, "Invigilator", UserRole.Invigilator, cancellationToken);
+        var examinerId = await EnsureStaffAsync(provider, db, options.ExaminerUsername, options.ExaminerPassword, "Examiner", UserRole.Examiner, cancellationToken);
         var exam = new Exam
         {
             Name = examName,
@@ -268,25 +252,24 @@ public static class DemoSeeder
             CreatedByUserId = authorId,
             CreatedAt = DateTime.UtcNow,
             Sections = sections,
-            Candidates = candidates,
             Invigilators = invigilatorId is { } id ? [new ExamInvigilator { UserId = id, AssignedAt = DateTime.UtcNow }] : [],
             Examiners = examinerId is { } examiner ? [new ExamExaminer { UserId = examiner, AssignedAt = DateTime.UtcNow }] : [],
         };
         db.Exams.Add(exam);
         await db.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation("Demo exam {ExamName} is open; candidate {Username} can sign in (see the Demo section of appsettings.Development.json).", exam.Name, candidate.Username);
+        logger.LogInformation("Demo exam {ExamName} is open; add its candidates in the staff portal (Exams → Candidates).", exam.Name);
     }
 
     /// <summary>
-    /// Removes the demo exam the seeder made (<see cref="Exam.IsDemo"/>, found by its name or its candidate, so a renamed
-    /// one goes too) with its candidates, attempts and answers, then the papers only it used. An exam of the same name that
-    /// the seeder did not make is a real session and is left alone.
+    /// Removes the demo exam of that name the seeder made (<see cref="Exam.IsDemo"/>) with its candidates, attempts and
+    /// answers, then the papers only it used. An exam of the same name that the seeder did not make is a real session
+    /// and is left alone, and so is a demo exam someone renamed.
     /// </summary>
-    private static async Task DeleteDemoExamAsync(ExamPrepDbContext db, string examName, string candidateUsername, ILogger logger, CancellationToken cancellationToken)
+    private static async Task DeleteDemoExamAsync(ExamPrepDbContext db, string examName, ILogger logger, CancellationToken cancellationToken)
     {
         var exam = await db.Exams.Include(e => e.Sections)
-            .SingleOrDefaultAsync(e => e.IsDemo && (e.Name == examName || e.Candidates.Any(c => c.Username == candidateUsername)), cancellationToken);
+            .SingleOrDefaultAsync(e => e.IsDemo && e.Name == examName, cancellationToken);
         if (exam is null)
         {
             if (await db.Exams.AnyAsync(e => !e.IsDemo && e.Name == examName, cancellationToken))
@@ -393,7 +376,11 @@ public static class DemoSeeder
         DurationMinutes = template.DurationMinutes,
     };
 
-    /// <summary>A demo staff account's id, creating the account the first time; null when none is configured.</summary>
+    /// <summary>
+    /// A demo staff account's id, creating the account the first time; null when none is configured. An existing one gets
+    /// its configured password and name back (signing it out only when the password changes), so the public demo
+    /// logins always work.
+    /// </summary>
     private static async Task<int?> EnsureStaffAsync(
         IServiceProvider provider, ExamPrepDbContext db, string? username, string? password, string fullName, UserRole role, CancellationToken cancellationToken, IReadOnlyList<ManagerArea>? areas = null)
     {
@@ -402,10 +389,19 @@ public static class DemoSeeder
             return null;
         }
 
-        var existing = await db.Users.Where(u => u.Username == username).Select(u => (int?)u.Id).SingleOrDefaultAsync(cancellationToken);
+        var hasher = provider.GetRequiredService<IPasswordHasher<User>>();
+        var existing = await db.Users.SingleOrDefaultAsync(u => u.Username == username, cancellationToken);
         if (existing is not null)
         {
-            return existing;
+            if (hasher.VerifyHashedPassword(existing, existing.PasswordHash, password) == PasswordVerificationResult.Failed)
+            {
+                existing.PasswordHash = hasher.HashPassword(existing, password);
+                existing.SecurityStamp = Guid.NewGuid();
+            }
+
+            existing.FullName = fullName;
+            await db.SaveChangesAsync(cancellationToken);
+            return existing.Id;
         }
 
         var user = new User
@@ -417,26 +413,9 @@ public static class DemoSeeder
             CreatedAt = DateTime.UtcNow,
             Areas = (areas ?? []).Select(area => new UserArea { Area = area }).ToList(),
         };
-        user.PasswordHash = provider.GetRequiredService<IPasswordHasher<User>>().HashPassword(user, password);
+        user.PasswordHash = hasher.HashPassword(user, password);
         db.Users.Add(user);
         await db.SaveChangesAsync(cancellationToken);
         return user.Id;
-    }
-
-    private static Candidate CreateCandidate(IServiceProvider provider, DemoOptions options, string username)
-    {
-        var candidate = new Candidate
-        {
-            CandidateNumber = "0001",
-            FirstName = options.CandidateFirstName,
-            LastName = options.CandidateLastName,
-            DateOfBirth = options.CandidateDateOfBirth,
-            Username = username,
-            PasswordHash = string.Empty,
-            PasswordProtected = string.Empty,
-            CreatedAt = DateTime.UtcNow,
-        };
-        provider.GetRequiredService<CandidateCredentials>().SetPassword(candidate, options.CandidatePassword);
-        return candidate;
     }
 }

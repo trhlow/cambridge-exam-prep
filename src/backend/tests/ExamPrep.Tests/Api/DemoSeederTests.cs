@@ -9,8 +9,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace ExamPrep.Tests.Api;
 
 /// <summary>
-/// Development only: the demo seeder imports the sample papers and opens an A2 exam with one candidate,
-/// so the candidate screen can be tried without an admin portal.
+/// Development only: the demo seeder imports the sample papers, opens an A2 exam (and a B1 exam) without candidates and
+/// makes the demo staff accounts; a manager of candidates then enters candidates in the staff portal.
 /// </summary>
 public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
 {
@@ -27,33 +27,49 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
         Enabled = true,
         SamplesRoot = Path.Combine(AppContext.BaseDirectory, "Samples"),
         ExamName = $"Demo {Guid.NewGuid():N}",
-        CandidateUsername = $"demo{Guid.NewGuid():N}"[..14],
-        CandidatePassword = "demo-pass-1",
         SessionPin = "4821",
     };
 
+    private async Task<int> ExamIdAsync(string name)
+    {
+        using var scope = api.Factory.Services.CreateScope();
+        return await scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>().Exams.Where(e => e.Name == name).Select(e => e.Id).SingleAsync(ct);
+    }
+
+    /// <summary>A candidate entered as a manager of candidates would (the exam is open, so with a computer number), signed in.</summary>
+    private async Task<HttpClient> CandidateOfAsync(int examId, string pin)
+    {
+        using var admin = await api.AdminClientAsync();
+        (await admin.PostAsJsonAsync($"/api/admin/exams/{examId}/candidates",
+            new { candidates = new[] { new { candidateNumber = "0001", firstName = "Long", lastName = "Tran", seatNo = "1" } } }, ct)).EnsureSuccessStatusCode();
+        var slip = (await admin.GetFromJsonAsync<List<JsonObject>>($"/api/staff/exams/{examId}/login-slips", ct))!.Single();
+        var client = api.CreateClient();
+        (await client.PostAsJsonAsync("/api/candidate/auth/login", new LoginRequest((string)slip["username"]!, (string)slip["password"]!), ct)).EnsureSuccessStatusCode();
+        (await client.PostAsJsonAsync("/api/candidate/auth/pin", new PinRequest(pin), ct)).EnsureSuccessStatusCode();
+        return client;
+    }
+
     [Fact]
-    public async Task Seed_OpensAnA2ExamTheDemoCandidateCanTake()
+    public async Task Seed_OpensAnA2ExamWithoutCandidates_ThatACandidateEnteredInThePortalCanTake()
     {
         api.SkipIfUnavailable();
         var options = Options();
 
         await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
 
-        using var client = api.CreateClient();
-        (await client.PostAsJsonAsync("/api/candidate/auth/login", new LoginRequest(options.CandidateUsername, options.CandidatePassword), ct)).EnsureSuccessStatusCode();
-        (await client.PostAsJsonAsync("/api/candidate/auth/pin", new PinRequest(options.SessionPin), ct)).EnsureSuccessStatusCode();
+        var examId = await ExamIdAsync(options.ExamName);
+        using (var scope = api.Factory.Services.CreateScope())
+        {
+            Assert.False(await scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>().Candidates.AnyAsync(c => c.ExamId == examId, ct));
+        }
+
+        using var client = await CandidateOfAsync(examId, options.SessionPin);
         var sections = (await client.GetFromJsonAsync<List<Section>>("/api/candidate/sections", ct))!;
         Assert.Equal(["Reading & Writing", "Listening"], sections.Select(s => s.Title));
 
         (await client.PostAsync($"/api/candidate/sections/{sections[0].Id}/attempt", null, ct)).EnsureSuccessStatusCode();
         var paper = await client.GetFromJsonAsync<JsonObject>($"/api/candidate/sections/{sections[0].Id}/paper", ct);
         Assert.Equal(7, paper!["parts"]!.AsArray().Count);
-
-        // Final review 10: the exam opens Active, so its candidates have computer numbers (1…N in list order).
-        using var scope = api.Factory.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
-        Assert.Equal("1", await db.Candidates.Where(c => c.Username == options.CandidateUsername).Select(c => c.SeatNo).SingleAsync(ct));
     }
 
     [Fact]
@@ -71,7 +87,7 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
-    public async Task Seed_WithResetOnStart_GivesTheDemoCandidateAFreshExam()
+    public async Task Seed_WithResetOnStart_GivesAFreshExam_WithoutTheCandidatesAndWorkOfTheOldOne()
     {
         api.SkipIfUnavailable();
         var options = Options();
@@ -80,18 +96,20 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
         using (var scope = api.Factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
-            var exam = await db.Exams.Include(e => e.Sections).Include(e => e.Candidates).SingleAsync(e => e.Name == options.ExamName, ct);
+            var exam = await db.Exams.Include(e => e.Sections).SingleAsync(e => e.Name == options.ExamName, ct);
             firstExamId = exam.Id;
-            await api.SubmitSectionAsync(exam.Candidates.Single().Id, exam.Sections.Single(s => s.OrderNo == 1).Id);
+            var (candidateId, _) = await api.AddCandidateAsync(exam.Id, "kq7m-2xpt");
+            await api.SubmitSectionAsync(candidateId, exam.Sections.Single(s => s.OrderNo == 1).Id);
         }
 
         await DemoSeeder.SeedAsync(api.Factory.Services, options with { ResetOnStart = true }, ct);
 
         using var check = api.Factory.Services.CreateScope();
         var checkDb = check.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
-        var fresh = await checkDb.Exams.Include(e => e.Candidates).ThenInclude(c => c.Attempts).SingleAsync(e => e.Name == options.ExamName, ct);
+        var fresh = await checkDb.Exams.Include(e => e.Candidates).SingleAsync(e => e.Name == options.ExamName, ct);
         Assert.NotEqual(firstExamId, fresh.Id);
-        Assert.Empty(fresh.Candidates.Single().Attempts);
+        Assert.Empty(fresh.Candidates);
+        Assert.False(await checkDb.Exams.AnyAsync(e => e.Id == firstExamId, ct));
     }
 
     /// <summary>
@@ -125,7 +143,7 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
-    public async Task Seed_MarksTheExamsItMakes_AndResetRemovesThemEvenAfterARename()
+    public async Task Seed_MarksTheExamsItMakes_AndKeepsOneSomeoneRenamed()
     {
         api.SkipIfUnavailable();
         var options = Options();
@@ -141,13 +159,13 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
             await db.SaveChangesAsync(ct);
         }
 
-        // The renamed demo exam still holds the demo candidate's username: the seeder must neither crash nor stack a copy.
+        // A renamed demo exam may hold candidates someone entered: the reset leaves it and makes the demo exam again.
         await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
         await DemoSeeder.SeedAsync(api.Factory.Services, options with { ResetOnStart = true }, ct);
 
         using var check = api.Factory.Services.CreateScope();
         var checkDb = check.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
-        Assert.False(await checkDb.Exams.AnyAsync(e => e.Id == firstId, ct));
+        Assert.True(await checkDb.Exams.AnyAsync(e => e.Id == firstId, ct));
         var fresh = await checkDb.Exams.SingleAsync(e => e.Name == options.ExamName, ct);
         Assert.True(fresh.IsDemo);
     }
@@ -167,7 +185,6 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
             {
                 Enabled = true,
                 ExamName = $"Demo B1 {Guid.NewGuid():N}",
-                CandidateUsername = $"demob1{Guid.NewGuid():N}"[..14],
                 Reading = new() { Folder = Path.Combine(samples, "b1-pfs-reading") },
             },
         };
@@ -214,7 +231,7 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
-    public async Task Seed_WithB1_OpensAThreeSectionB1Exam_MixedBySeat_ForItsOwnCandidate()
+    public async Task Seed_WithB1_OpensAThreeSectionB1Exam_MixedBySeat()
     {
         api.SkipIfUnavailable();
         var samples = Path.Combine(AppContext.BaseDirectory, "Samples");
@@ -225,7 +242,6 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
             {
                 Enabled = true,
                 ExamName = $"Demo B1 {Guid.NewGuid():N}",
-                CandidateUsername = $"demob1{Guid.NewGuid():N}"[..14],
                 Reading = new() { SecondFolder = Path.Combine(samples, "b1-pfs-reading") },
                 Writing = new() { SecondFolder = Path.Combine(samples, "b1-pfs-writing") },
                 Listening = new() { SecondFolder = Path.Combine(samples, "b1-pfs-listening") },
@@ -240,12 +256,9 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
             var exam = await db.Exams.Include(e => e.Sections).SingleAsync(e => e.Name == options.B1.ExamName, ct);
             Assert.Equal(3, exam.Sections.Count);
             Assert.All(exam.Sections, s => Assert.NotNull(s.PaperMixId));
-            Assert.Equal(["1"], await db.Candidates.Where(c => c.ExamId == exam.Id).Select(c => c.SeatNo).ToListAsync(ct));
         }
 
-        using var client = api.CreateClient();
-        (await client.PostAsJsonAsync("/api/candidate/auth/login", new LoginRequest(options.B1.CandidateUsername, options.CandidatePassword), ct)).EnsureSuccessStatusCode();
-        (await client.PostAsJsonAsync("/api/candidate/auth/pin", new PinRequest(options.SessionPin), ct)).EnsureSuccessStatusCode();
+        using var client = await CandidateOfAsync(await ExamIdAsync(options.B1.ExamName), options.SessionPin);
         var sections = (await client.GetFromJsonAsync<List<Section>>("/api/candidate/sections", ct))!;
         Assert.Equal(["Reading", "Writing", "Listening"], sections.Select(s => s.Title));
     }
@@ -341,14 +354,47 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
     {
         api.SkipIfUnavailable();
         var username = $"admdemo{Guid.NewGuid():N}"[..14];
-        var options = Options() with { AdminUsername = username, AdminPassword = "19072005" };
+        var options = Options() with { AdminUsername = username, AdminPassword = "123456" };
 
         await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
         await DemoSeeder.SeedAsync(api.Factory.Services, options with { ResetOnStart = true }, ct);
 
-        using var client = await api.StaffClientAsync(username, "19072005");
+        using var client = await api.StaffClientAsync(username, "123456");
         var me = await client.GetFromJsonAsync<JsonObject>("/api/staff/auth/me", ct);
         Assert.Equal("Admin", (string)me!["role"]!);
+        Assert.Equal("Administrator", (string)me["fullName"]!);
+    }
+
+    /// <summary>The demo logins are public: an existing demo account gets its configured password and name back on start.</summary>
+    [Fact]
+    public async Task Seed_GivesAnExistingDemoAccountItsConfiguredPasswordAndName_SigningItOutOnlyWhenThePasswordChanges()
+    {
+        api.SkipIfUnavailable();
+        var username = $"invdemo{Guid.NewGuid():N}"[..14];
+        var options = Options() with { InvigilatorUsername = username, InvigilatorPassword = "old-pass-77" };
+        await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
+        using var oldSession = await api.StaffClientAsync(username, "old-pass-77");
+        using (var scope = api.Factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
+            (await db.Users.SingleAsync(u => u.Username == username, ct)).FullName = "Renamed";
+            await db.SaveChangesAsync(ct);
+        }
+
+        await DemoSeeder.SeedAsync(api.Factory.Services, options with { InvigilatorPassword = "123456" }, ct);
+        var stamp = await StampAsync(username);
+        await DemoSeeder.SeedAsync(api.Factory.Services, options with { InvigilatorPassword = "123456" }, ct);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await oldSession.GetAsync("/api/staff/auth/me", ct)).StatusCode);
+        using var client = await api.StaffClientAsync(username, "123456");
+        Assert.Equal("Invigilator", (string)(await client.GetFromJsonAsync<JsonObject>("/api/staff/auth/me", ct))!["fullName"]!);
+        Assert.Equal(stamp, await StampAsync(username));
+    }
+
+    private async Task<Guid> StampAsync(string username)
+    {
+        using var scope = api.Factory.Services.CreateScope();
+        return await scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>().Users.Where(u => u.Username == username).Select(u => u.SecurityStamp).SingleAsync(ct);
     }
 
     [Fact]
@@ -358,16 +404,16 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
         var suffix = Guid.NewGuid().ToString("N")[..8];
         var options = Options() with
         {
-            SecondAdminUsername = $"adm2{suffix}", SecondAdminPassword = "19072005",
-            ManagerUsername = $"mgr{suffix}", ManagerPassword = "19072005",
-            ExaminerUsername = $"exm{suffix}", ExaminerPassword = "19072005",
+            SecondAdminUsername = $"adm2{suffix}", SecondAdminPassword = "123456",
+            ManagerUsername = $"mgr{suffix}", ManagerPassword = "123456",
+            ExaminerUsername = $"exm{suffix}", ExaminerPassword = "123456",
         };
 
         await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
 
-        using var secondAdmin = await api.StaffClientAsync(options.SecondAdminUsername, "19072005");
-        using var manager = await api.StaffClientAsync(options.ManagerUsername, "19072005");
-        using var examiner = await api.StaffClientAsync(options.ExaminerUsername, "19072005");
+        using var secondAdmin = await api.StaffClientAsync(options.SecondAdminUsername, "123456");
+        using var manager = await api.StaffClientAsync(options.ManagerUsername, "123456");
+        using var examiner = await api.StaffClientAsync(options.ExaminerUsername, "123456");
         Assert.Equal("Admin", (string)(await secondAdmin.GetFromJsonAsync<JsonObject>("/api/staff/auth/me", ct))!["role"]!);
         var managerAreas = (await manager.GetFromJsonAsync<JsonObject>("/api/staff/auth/me", ct))!["areas"]!.AsArray().Select(a => (string)a!);
         Assert.Equal(["Papers", "Exams", "Candidates", "Centre"], managerAreas);
@@ -375,20 +421,6 @@ public sealed class DemoSeederTests(ApiFixture api) : IClassFixture<ApiFixture>
         var examinerExams = await examiner.GetFromJsonAsync<List<JsonObject>>("/api/staff/exams", ct);
         Assert.Empty(examinerExams!);
         Assert.Equal(HttpStatusCode.OK, (await examiner.GetAsync("/api/staff/marking", ct)).StatusCode);
-    }
-
-    [Fact]
-    public async Task Seed_GivesTheDemoCandidateTheConfiguredNameAndDateOfBirth()
-    {
-        api.SkipIfUnavailable();
-        var options = Options() with { CandidateFirstName = "Hoàng Long", CandidateLastName = "Trần", CandidateDateOfBirth = new DateOnly(2005, 7, 19) };
-
-        await DemoSeeder.SeedAsync(api.Factory.Services, options, ct);
-
-        using var scope = api.Factory.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<ExamPrepDbContext>();
-        var candidate = await db.Candidates.SingleAsync(c => c.Username == options.CandidateUsername, ct);
-        Assert.Equal(("Hoàng Long", "Trần", new DateOnly(2005, 7, 19)), (candidate.FirstName, candidate.LastName, candidate.DateOfBirth));
     }
 
     [Fact]
